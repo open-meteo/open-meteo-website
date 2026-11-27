@@ -104,6 +104,9 @@ export const levels = [925, 850, 700, 500];
 
 export const models = [
 	[
+		{ value: 'arso_seamless', label: 'ARSO Seamless' },
+		{ value: 'arso_inca_slovenia_1km', label: 'ARSO INCA Slovenia 1km' },
+		{ value: 'arso_inca_slovenia_1km_30min', label: 'ARSO INCA Slovenia 1km 30min' },
 		{ value: 'arso_aladin_seamless', label: 'ARSO Aladin Seamless' },
 		{ value: 'arso_aladin_slovenia_4km', label: 'ARSO Aladin Slovenia 4km' }
 	]

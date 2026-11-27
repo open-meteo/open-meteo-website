@@ -34,7 +34,7 @@
 				{ title: 'ItaliaMeteo', url: '/en/docs/italia-meteo-arpae-api' },
 				{ title: 'GeoSphere Austria', url: '/en/docs/geosphere-austria-api' },
 				{ title: 'CHMI Aladin', url: '/en/docs/chmi-api' },
-				{ title: 'ARSO Aladin', url: '/en/docs/arso-api' }
+				{ title: 'ARSO Slovenia', url: '/en/docs/arso-api' }
 			]
 		},
 		{

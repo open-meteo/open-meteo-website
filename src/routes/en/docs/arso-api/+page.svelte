@@ -95,11 +95,11 @@
 </script>
 
 <svelte:head>
-	<title>ARSO Aladin Weather Model API | Open-Meteo.com</title>
+	<title>ARSO Weather Model API | Open-Meteo.com</title>
 	<link rel="canonical" href="https://open-meteo.com/en/docs/arso-api" />
 	<meta
 		name="description"
-		content="Weather forecasts from the Slovenian ARSO ALADIN model at 4 km resolution for Slovenia and surrounding regions. Free weather API for non-commercial use, no key required."
+		content="Weather forecasts and 1 km INCA nowcasts from the Slovenian ARSO models for Slovenia and surrounding regions. Free weather API for non-commercial use, no key required."
 	/>
 </svelte:head>
 
@@ -185,8 +185,8 @@
 				<div>
 					<small class="text-muted-foreground"
 						>Note: The default <mark>Best Match</mark> provides the best forecast for any given
-						location worldwide. <mark>Seamless</mark> combines ARSO ALADIN with ECMWF IFS for extended
-						forecasts.</small
+						location worldwide. <mark>ARSO Seamless</mark> combines ARSO INCA 1 km nowcasts, ARSO ALADIN
+						4 km, and ECMWF IFS for extended forecasts.</small
 					>
 				</div>
 			</AccordionItem>
@@ -230,7 +230,7 @@
 	<ResultsPreview
 		{params}
 		{defaultParameters}
-		model_default="arso_aladin_seamless"
+		model_default="arso_seamless"
 		defaultTimeParameters={false}
 	/>
 </div>
@@ -240,22 +240,26 @@
 	<a href="#data_sources"><h2 id="data_sources" class="text-2xl md:text-3xl">Data Sources</h2></a>
 	<div class="mt-2 md:mt-4">
 		<p>
-			The Slovenian Environment Agency (ARSO — Agencija Republike Slovenije za okolje) runs the
-			ALADIN limited-area weather model and publishes forecasts as <a
+			The Slovenian Environment Agency (ARSO — Agencija Republike Slovenije za okolje) publishes
+			both the ALADIN limited-area NWP model (<a
 				class="text-link underline"
 				href="https://meteo.arso.gov.si/uploads/probase/www/model/data/"
-				target="_blank">open data</a
-			>
-			(see
+				target="_blank">model data</a
+			>) and rapid-update INCA nowcasts (<a
+				class="text-link underline"
+				href="https://meteo.arso.gov.si/uploads/probase/www/nowcast/data/"
+				target="_blank">nowcast data</a
+			>; see
 			<a
 				class="text-link underline"
 				href="https://meteo.arso.gov.si/uploads/meteo/help/sl/NumericniRezultatiGRIB.html"
 				target="_blank">GRIB documentation</a
-			>). It provides hourly forecasts for 72 hours at ~4 km resolution over Slovenia and
-			surrounding areas (44.642°N–47.407°N, 11.625°E–17.895°E), updated every 6 hours, plus
-			atmospheric fields on 4 standard pressure levels (925, 850, 700, 500 hPa). After 3 days, the
-			<mark>ARSO Aladin Seamless</mark> model combines forecasts with the
-			<a href="/en/docs/ecmwf-api">ECMWF IFS HRES 9 km model</a> to provide up to 15 days of forecast.
+			>). INCA provides 1 km resolution analysis and short-range forecasts over Slovenia (+6 h
+			hourly for 2 m temperature and 10 m wind; +1 h every 30 minutes for precipitation and cloud
+			cover), while ALADIN provides hourly forecasts for 72 hours at ~4 km resolution every 6 hours,
+			plus 4 pressure levels (925, 850, 700, 500 hPa). <mark>ARSO Seamless</mark> blends INCA 1 km
+			for immediate hours, ALADIN 4 km out to 3 days, and
+			<a href="/en/docs/ecmwf-api">ECMWF IFS HRES 9 km</a> out to 15 days.
 		</p>
 		<div class="-mx-6 overflow-auto md:ml-0 lg:mx-0">
 			<table class="docs-table w-full min-w-250">
@@ -276,6 +280,48 @@
 					</tr>
 				</thead>
 				<tbody>
+					<tr>
+						<th scope="row">ARSO INCA Slovenia 1km</th>
+						<td>
+							<div class="flex items-center gap-2">
+								<div class="flex w-[32px] shrink-0 items-center gap-2">
+									<img
+										height="26"
+										width="26"
+										src="/images/country-flags/si.svg"
+										alt="Slovenia"
+										title="Slovenia"
+									/>
+								</div>
+								Slovenia
+							</div>
+						</td>
+						<td>1 km</td>
+						<td>Hourly</td>
+						<td>6 hours</td>
+						<td>Hourly</td>
+					</tr>
+					<tr>
+						<th scope="row">ARSO INCA Slovenia 1km 30min</th>
+						<td>
+							<div class="flex items-center gap-2">
+								<div class="flex w-[32px] shrink-0 items-center gap-2">
+									<img
+										height="26"
+										width="26"
+										src="/images/country-flags/si.svg"
+										alt="Slovenia"
+										title="Slovenia"
+									/>
+								</div>
+								Slovenia
+							</div>
+						</td>
+						<td>1 km</td>
+						<td>30 minutes</td>
+						<td>1 hour</td>
+						<td>Every 30 minutes</td>
+					</tr>
 					<tr>
 						<th scope="row">ARSO Aladin Slovenia 4km</th>
 						<td>
@@ -380,9 +426,12 @@
 				<mark>wind_speed_500hPa</mark>.
 			</li>
 			<li>
-				<strong>Forecast Length:</strong> Native ALADIN forecasts cover 72 hours (3 days). Selecting
-				more forecast days with <mark>arso_aladin_seamless</mark> fills extended horizons using
-				ECMWF IFS; with <mark>arso_aladin_slovenia_4km</mark> additional days return null values.
+				<strong>Forecast Length:</strong> INCA nowcasts cover +6 hours for 2 m temperature and 10 m
+				wind (<mark>arso_inca_slovenia_1km</mark>) and +1 hour at 30-minute resolution for
+				precipitation and cloud cover (<mark>arso_inca_slovenia_1km_30min</mark>, also merged into
+				<mark>arso_inca_slovenia_1km</mark>). ALADIN forecasts cover 72 hours (3 days). Selecting
+				longer horizons with <mark>arso_seamless</mark> or <mark>arso_aladin_seamless</mark> fills remaining
+				days using ALADIN and ECMWF IFS; standalone models return null values beyond their native horizon.
 			</li>
 		</ul>
 	</div>
