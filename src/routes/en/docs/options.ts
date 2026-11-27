@@ -485,6 +485,10 @@ export const models: { value: string; label: string; caption?: string }[][] = [
 		{ value: 'chmi_aladin_seamless', label: 'CHMI Aladin Seamless' },
 		{ value: 'chmi_aladin_central_europe_2km', label: 'CHMI Aladin Central Europe 2km' },
 		{ value: 'chmi_aladin_cz_1km', label: 'CHMI Aladin CZ 1km' }
+	],
+	[
+		{ value: 'arso_aladin_seamless', label: 'ARSO Aladin Seamless' },
+		{ value: 'arso_aladin_slovenia_4km', label: 'ARSO Aladin Slovenia 4km' }
 	]
 ];
 

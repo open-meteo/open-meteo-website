@@ -1256,6 +1256,28 @@
 						<td>3 days</td>
 						<td>Every 6 hours</td>
 					</tr>
+					<tr>
+						<th scope="row"><a href={resolve('en/docs/arso-api')}>ALADIN</a></th>
+						<td>
+							<div class="flex items-center gap-2">
+								<div class="flex w-[94px] shrink-0 items-center gap-2">
+									<img
+										height="26"
+										width="26"
+										src="/images/country-flags/si.svg"
+										alt="Slovenia"
+										title="Slovenia"
+									/>
+								</div>
+								Slovenia
+							</div>
+						</td>
+						<td>ARSO</td>
+						<td>Slovenia</td>
+						<td>4 km</td>
+						<td>3 days</td>
+						<td>Every 6 hours</td>
+					</tr>
 					<tr class="opacity-50">
 						<th scope="row"><a href={resolve('en/docs/bom-api')}>ACCESS-G</a></th>
 						<td>

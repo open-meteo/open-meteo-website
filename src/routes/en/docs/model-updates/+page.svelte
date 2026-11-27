@@ -109,6 +109,17 @@
 	const getData = (apiKeyPreferences: APIKeyPreferences): Section[] => {
 		let forecastModels = [
 			{
+				provider: 'ARSO',
+				url: '/en/docs/arso-api',
+				models: [
+					{
+						name: 'ARSO Aladin Slovenia 4km',
+						area: ['si'],
+						meta: fetchMeta('arso_aladin_slovenia_4km', 'forecast', apiKeyPreferences)
+					}
+				]
+			},
+			{
 				provider: 'CMA',
 				url: '/en/docs/cma-api',
 				models: [
