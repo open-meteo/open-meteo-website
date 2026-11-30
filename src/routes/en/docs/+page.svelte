@@ -925,7 +925,7 @@
 						</td>
 						<td>Deutscher Wetterdienst (DWD)</td>
 						<td>Germany</td>
-						<td>2 - 11 km</td>
+						<td>2.1–13 km</td>
 						<td>7.5 days</td>
 						<td>Every 1–6 hours, depending on model</td>
 					</tr>

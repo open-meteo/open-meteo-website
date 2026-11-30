@@ -456,7 +456,7 @@
 								Global
 							</div>
 						</td>
-						<td>0.1° (~11 km)</td>
+						<td>13 km</td>
 						<td>Hourly<small class="text-muted-foreground">, 3-hourly after 78 hours</small></td>
 						<td>7.5 days</td>
 						<td>Every 6 hours</td>
@@ -477,54 +477,51 @@
 								Europe
 							</div>
 						</td>
-						<td>0.0625° (~7 km)</td>
+						<td>6.5 km</td>
 						<td>Hourly<small class="text-muted-foreground">, 3-hourly after 78 hours</small></td>
 						<td>5 days</td>
 						<td>Every 3 hours</td>
 					</tr>
-					<tr>
-						<th scope="row">ICON-D2</th>
-						<td>
-							<div class="flex items-center gap-2">
-								<div class="flex w-[94px] shrink-0 items-center gap-2">
-									<img
-										height="26"
-										width="26"
-										src="/images/country-flags/de.svg"
-										alt="Germany"
-										title="Germany"
-									/>
-									<img
-										height="26"
-										width="26"
-										src="/images/country-flags/ch.svg"
-										alt="Switzerland"
-										title="Switzerland"
-									/>
-									<img
-										height="26"
-										width="26"
-										src="/images/country-flags/at.svg"
-										alt="Austria"
-										title="Austria"
-									/>
+					{#each [
+						{ name: 'ICON-D2', length: '48 hours', frequency: 'Every 3 hours' },
+						{ name: 'ICON-D2 RUC', length: '27 hours', frequency: 'Every hour' }
+					] as model (model.name)}
+						<tr>
+							<th scope="row">{model.name}</th>
+							<td>
+								<div class="flex items-center gap-2">
+									<div class="flex w-[94px] shrink-0 items-center gap-2">
+										<img
+											height="26"
+											width="26"
+											src="/images/country-flags/de.svg"
+											alt="Germany"
+											title="Germany"
+										/>
+										<img
+											height="26"
+											width="26"
+											src="/images/country-flags/ch.svg"
+											alt="Switzerland"
+											title="Switzerland"
+										/>
+										<img
+											height="26"
+											width="26"
+											src="/images/country-flags/at.svg"
+											alt="Austria"
+											title="Austria"
+										/>
+									</div>
+									Central Europe
 								</div>
-								Central Europe
-							</div>
-						</td>
-						<td>0.02° (~2 km)</td>
-						<td class="whitespace-nowrap">Hourly / 15 min</td>
-						<td>48 hours</td>
-						<td>Every 3 hours</td>
-					</tr>
-					<tr>
-						<th scope="row">ICON-D2 Rapid Update Cycle (RUC)</th>
-						<td>Central Europe</td>
-						<td>~2 km (native ICON-D2 grid)</td>
-						<td class="whitespace-nowrap">Hourly / 15 min</td>
-						<td>27 hours</td>
-						<td>Every hour</td>
-					</tr>
+							</td>
+							<td>2.1 km</td>
+							<td class="whitespace-nowrap">Hourly / 15 min</td>
+							<td>{model.length}</td>
+							<td>{model.frequency}</td>
+						</tr>
+					{/each}
 				</tbody>
 			</table>
 		</div>
