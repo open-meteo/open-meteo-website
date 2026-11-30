@@ -482,10 +482,7 @@
 						<td>5 days</td>
 						<td>Every 3 hours</td>
 					</tr>
-					{#each [
-						{ name: 'ICON-D2', length: '48 hours', frequency: 'Every 3 hours' },
-						{ name: 'ICON-D2 RUC', length: '27 hours', frequency: 'Every hour' }
-					] as model (model.name)}
+					{#each [{ name: 'ICON-D2', length: '48 hours', frequency: 'Every 3 hours' }, { name: 'ICON-D2 RUC', length: '27 hours', frequency: 'Every hour' }] as model (model.name)}
 						<tr>
 							<th scope="row">{model.name}</th>
 							<td>
