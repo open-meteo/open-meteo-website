@@ -64,9 +64,6 @@ export const minutely_15 = [
 		{ value: 'freezing_level_height', label: 'Freezing Level Height' }
 	],
 	[
-		{ value: 'hail', label: 'Hail' },
-		{ value: 'convective_inhibition', label: 'Convective Inhibition' },
-		{ value: 'updraft', label: 'Updraft' },
 		{ value: 'cape', label: 'CAPE' },
 		{ value: 'lightning_potential', label: 'Lightning Potential Index LPI' },
 		{ value: 'is_day', label: 'Is Day or Night' },

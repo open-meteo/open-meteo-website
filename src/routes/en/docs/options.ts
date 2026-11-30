@@ -158,9 +158,6 @@ export const minutely_15 = [
 	[
 		{ value: 'wind_gusts_10m', label: 'Wind Gusts (10 m)' },
 		{ value: 'visibility', label: 'Visibility' },
-		{ value: 'hail', label: 'Hail' },
-		{ value: 'convective_inhibition', label: 'Convective Inhibition' },
-		{ value: 'updraft', label: 'Updraft' },
 		{ value: 'cape', label: 'CAPE' },
 		{ value: 'lightning_potential', label: 'Lightning Potential Index LPI' },
 		{ value: 'is_day', label: 'Is Day or Night' }

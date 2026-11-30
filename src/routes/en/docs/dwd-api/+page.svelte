@@ -531,11 +531,7 @@
 		<p class="mt-4">
 			In Central Europe, <mark>dwd_icon_d2</mark>, <mark>dwd_icon_seamless</mark> and
 			<mark>best_match</mark> include RUC where available. For RUC alone, use
-			<mark>models=dwd_icon_d2_ruc_native</mark> (<a
-				class="text-link underline"
-				href="https://api.open-meteo.com/v1/forecast?latitude=52.52&amp;longitude=13.41&amp;models=dwd_icon_d2_ruc_native&amp;hourly=temperature_2m&amp;minutely_15=precipitation&amp;forecast_days=1"
-				>Berlin example</a
-			>).
+			<mark>models=dwd_icon_d2_ruc_native</mark>.
 		</p>
 
 		<ZoomableImageGallery class="mt-3 grid grid-cols-1 gap-3 md:mt-6 md:gap-6 lg:grid-cols-2">
