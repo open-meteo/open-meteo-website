@@ -1156,8 +1156,8 @@
 			Use <mark>minutely_15</mark> to request data at 15-minute intervals. The
 			<a class="text-link underline" href="/en/docs#15_minutely_parameter_definition"
 				>15-minute variable comparison</a
-			> lists the fields ICON-D2 and ICON-D2 RUC provide at this interval in Central Europe.
-			Where only hourly data is available, the API interpolates it to 15-minute intervals.
+			> lists the fields ICON-D2 and ICON-D2 RUC provide at this interval in Central Europe. Where only
+			hourly data is available, the API interpolates it to 15-minute intervals.
 		</p>
 		<div class="-mx-6 overflow-auto md:ml-0 lg:mx-0">
 			<table class="docs-table w-full min-w-250">

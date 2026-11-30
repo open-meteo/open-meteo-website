@@ -2063,10 +2063,10 @@
 	>
 	<div class="mt-2 md:mt-4">
 		<p>
-			Use <mark>minutely_15</mark> to request 15-minute data. The table marks variables that each
-			model supplies or that the API derives from 15-minute model output. NOAA RRFS covers North
-			America. DWD ICON-D2, ICON-D2 RUC and Météo-France AROME cover parts of Central Europe.
-			Where only hourly data is available, the API interpolates it to 15-minute intervals.
+			Use <mark>minutely_15</mark> to request 15-minute data. The table marks variables that each model
+			supplies or that the API derives from 15-minute model output. NOAA RRFS covers North America. DWD
+			ICON-D2, ICON-D2 RUC and Météo-France AROME cover parts of Central Europe. Where only hourly data
+			is available, the API interpolates it to 15-minute intervals.
 		</p>
 		<div class="-mx-6 overflow-auto md:ml-0 lg:mx-0">
 			<table class="docs-table w-full min-w-200">
