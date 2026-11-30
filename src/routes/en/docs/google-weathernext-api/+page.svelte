@@ -616,8 +616,9 @@
 						<td>Indicated hour</td>
 						<td>WMO code / boolean</td>
 						<td
-							>Weather code is derived from the hourly weather fields. Day-or-night status is
-							calculated directly for every requested timestamp.</td
+							>Weather code uses precipitation accumulated over the preceding hour and cloud
+							conditions at the indicated hour. Day-or-night status is calculated directly for every
+							requested timestamp.</td
 						>
 					</tr>
 				</tbody>
