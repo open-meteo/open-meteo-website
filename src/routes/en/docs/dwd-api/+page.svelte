@@ -513,7 +513,7 @@
 							</div>
 						</td>
 						<td>0.02° (~2 km)</td>
-						<td>Hourly, 15 minutes for selected variables</td>
+						<td class="whitespace-nowrap">Hourly / 15 min</td>
 						<td>48 hours</td>
 						<td>Every 3 hours</td>
 					</tr>
@@ -521,7 +521,7 @@
 						<th scope="row">ICON-D2 Rapid Update Cycle (RUC)</th>
 						<td>Central Europe</td>
 						<td>~2 km (native ICON-D2 grid)</td>
-						<td>Hourly, 15 minutes for selected variables</td>
+						<td class="whitespace-nowrap">Hourly / 15 min</td>
 						<td>27 hours</td>
 						<td>Every hour</td>
 					</tr>
