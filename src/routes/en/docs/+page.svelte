@@ -927,7 +927,7 @@
 						<td>Germany</td>
 						<td>2 - 11 km</td>
 						<td>7.5 days</td>
-						<td>Every 3 hours</td>
+						<td>Every 1–6 hours, depending on model</td>
 					</tr>
 					<tr>
 						<th scope="row"><a href={resolve('en/docs/gfs-api')}>GFS & RRFS</a></th>
@@ -2063,13 +2063,10 @@
 	>
 	<div class="mt-2 md:mt-4">
 		<p>
-			The parameter <mark>&minutely_15=</mark> can be used to get 15-minutely data. This data is based
-			on NOAA RRFS model for North America and DWD ICON-D2 and Météo-France AROME model for Central Europe.
-			If 15-minutely data is requested for other regions data is interpolated from 1-hourly to 15-minutely.
-		</p>
-		<p>
-			15-minutely data can be requested for other weather variables that are available for hourly
-			data, but will use interpolation.
+			Use <mark>minutely_15</mark> to request 15-minute data. The table marks variables that each
+			model supplies or that the API derives from 15-minute model output. NOAA RRFS covers North
+			America. DWD ICON-D2, ICON-D2 RUC and Météo-France AROME cover parts of Central Europe.
+			Where only hourly data is available, the API interpolates it to 15-minute intervals.
 		</p>
 		<div class="-mx-6 overflow-auto md:ml-0 lg:mx-0">
 			<table class="docs-table w-full min-w-200">
@@ -2080,6 +2077,7 @@
 						<th scope="col">Unit</th>
 						<th scope="col">RRFS</th>
 						<th scope="col">ICON-D2</th>
+						<th scope="col">ICON-D2 RUC</th>
 						<th scope="col">AROME</th>
 					</tr>
 				</thead>
@@ -2090,6 +2088,7 @@
 						<td>°C (°F)</td>
 						<td>x</td>
 						<td></td>
+						<td></td>
 						<td>x</td>
 					</tr>
 					<tr>
@@ -2097,6 +2096,7 @@
 						<td>Instant</td>
 						<td>%</td>
 						<td>x</td>
+						<td></td>
 						<td></td>
 						<td>x</td>
 					</tr>
@@ -2106,6 +2106,7 @@
 						<td>°C (°F)</td>
 						<td>x</td>
 						<td></td>
+						<td></td>
 						<td>x</td>
 					</tr>
 					<tr>
@@ -2114,12 +2115,14 @@
 						<td>°C (°F)</td>
 						<td>x</td>
 						<td></td>
+						<td></td>
 						<td>x</td>
 					</tr>
 					<tr>
 						<th scope="row">shortwave_radiation</th>
 						<td>Preceding 15 minutes mean</td>
 						<td>W/m²</td>
+						<td>x</td>
 						<td>x</td>
 						<td>x</td>
 						<td></td>
@@ -2130,12 +2133,14 @@
 						<td>W/m²</td>
 						<td>x</td>
 						<td>x</td>
+						<td>x</td>
 						<td></td>
 					</tr>
 					<tr>
 						<th scope="row">global_tilted_irradiance<br />global_tilted_irradiance_instant</th>
 						<td>Preceding 15 minutes mean</td>
 						<td>W/m²</td>
+						<td>x</td>
 						<td>x</td>
 						<td>x</td>
 						<td></td>
@@ -2146,12 +2151,14 @@
 						<td>W/m²</td>
 						<td>x</td>
 						<td>x</td>
+						<td>x</td>
 						<td></td>
 					</tr>
 					<tr>
 						<th scope="row">sunshine_duration</th>
 						<td>Preceding 15 minutes sum</td>
 						<td>seconds</td>
+						<td>x</td>
 						<td>x</td>
 						<td>x</td>
 						<td></td>
@@ -2162,12 +2169,14 @@
 						<td>J/kg</td>
 						<td></td>
 						<td>x</td>
+						<td>x</td>
 						<td></td>
 					</tr>
 					<tr>
 						<th scope="row">precipitation</th>
 						<td>Preceding 15 minutes sum</td>
 						<td>mm (inch)</td>
+						<td>x</td>
 						<td>x</td>
 						<td>x</td>
 						<td>x</td>
@@ -2179,11 +2188,13 @@
 						<td>x</td>
 						<td>x</td>
 						<td>x</td>
+						<td>x</td>
 					</tr>
 					<tr>
 						<th scope="row">rain</th>
 						<td>Preceding 15 minutes sum</td>
 						<td>mm (inch)</td>
+						<td>x</td>
 						<td>x</td>
 						<td>x</td>
 						<td>x</td>
@@ -2195,12 +2206,41 @@
 						<td>x</td>
 						<td>x</td>
 						<td></td>
+						<td></td>
+					</tr>
+					<tr>
+						<th scope="row">hail</th>
+						<td>Preceding 15 minutes sum</td>
+						<td>mm (inch)</td>
+						<td></td>
+						<td></td>
+						<td>x</td>
+						<td></td>
+					</tr>
+					<tr>
+						<th scope="row">convective_inhibition</th>
+						<td>Instant</td>
+						<td>J/kg</td>
+						<td></td>
+						<td></td>
+						<td>x</td>
+						<td></td>
+					</tr>
+					<tr>
+						<th scope="row">updraft</th>
+						<td>Preceding 15 minutes max</td>
+						<td>m/s</td>
+						<td></td>
+						<td></td>
+						<td>x</td>
+						<td></td>
 					</tr>
 					<tr>
 						<th scope="row">snowfall_height</th>
 						<td>Instant</td>
 						<td>meters</td>
 						<td></td>
+						<td>x</td>
 						<td>x</td>
 						<td></td>
 					</tr>
@@ -2209,6 +2249,7 @@
 						<td>Instant</td>
 						<td>meters</td>
 						<td></td>
+						<td>x</td>
 						<td>x</td>
 						<td></td>
 					</tr>
@@ -2219,12 +2260,14 @@
 						<td></td>
 						<td>x</td>
 						<td>x</td>
+						<td>x</td>
 					</tr>
 					<tr>
 						<th scope="row">wind_speed_10m<br />wind_speed_80m</th>
 						<td>Instant</td>
 						<td>km/h (mph, m/s, knots)</td>
 						<td>x</td>
+						<td></td>
 						<td></td>
 						<td>x</td>
 					</tr>
@@ -2233,6 +2276,7 @@
 						<td>Instant</td>
 						<td>°</td>
 						<td>x</td>
+						<td></td>
 						<td></td>
 						<td>x</td>
 					</tr>
@@ -2243,12 +2287,14 @@
 						<td>x</td>
 						<td></td>
 						<td></td>
+						<td></td>
 					</tr>
 					<tr>
 						<th scope="row">visibility</th>
 						<td>Instant</td>
 						<td>meters</td>
 						<td>x</td>
+						<td></td>
 						<td></td>
 						<td>x</td>
 					</tr>
@@ -2258,6 +2304,7 @@
 						<td>WMO code</td>
 						<td></td>
 						<td>x</td>
+						<td></td>
 						<td></td>
 					</tr>
 				</tbody>

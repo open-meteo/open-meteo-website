@@ -483,7 +483,7 @@
 						<td>Every 3 hours</td>
 					</tr>
 					<tr>
-						<th scope="row">ICON D2</th>
+						<th scope="row">ICON-D2</th>
 						<td>
 							<div class="flex items-center gap-2">
 								<div class="flex w-[94px] shrink-0 items-center gap-2">
@@ -513,13 +513,30 @@
 							</div>
 						</td>
 						<td>0.02° (~2 km)</td>
-						<td>15-Minutely</td>
-						<td>2 days</td>
+						<td>Hourly, 15 minutes for selected variables</td>
+						<td>48 hours</td>
 						<td>Every 3 hours</td>
+					</tr>
+					<tr>
+						<th scope="row">ICON-D2 Rapid Update Cycle (RUC)</th>
+						<td>Central Europe</td>
+						<td>~2 km (native ICON-D2 grid)</td>
+						<td>Hourly, 15 minutes for selected variables</td>
+						<td>27 hours</td>
+						<td>Every hour</td>
 					</tr>
 				</tbody>
 			</table>
 		</div>
+		<p class="mt-4">
+			In Central Europe, <mark>dwd_icon_d2</mark>, <mark>dwd_icon_seamless</mark> and
+			<mark>best_match</mark> include RUC where available. For RUC alone, use
+			<mark>models=dwd_icon_d2_ruc_native</mark> (<a
+				class="text-link underline"
+				href="https://api.open-meteo.com/v1/forecast?latitude=52.52&amp;longitude=13.41&amp;models=dwd_icon_d2_ruc_native&amp;hourly=temperature_2m&amp;minutely_15=precipitation&amp;forecast_days=1"
+				>Berlin example</a
+			>).
+		</p>
 
 		<ZoomableImageGallery class="mt-3 grid grid-cols-1 gap-3 md:mt-6 md:gap-6 lg:grid-cols-2">
 			<ModelAreaImage
@@ -1140,13 +1157,11 @@
 	>
 	<div class="mt-2 md:mt-4">
 		<p>
-			The parameter <mark>&minutely_15=</mark> can be used to get 15-minutely data. This data is based
-			on the ICON-D2 model which is only available in Central Europe. If 15-minutely data is requested
-			for locations outside Central Europe, data is interpolated from 1-hourly to 15-minutely.
-		</p>
-		<p>
-			15-minutely data can be requested for other weather variables that are available for hourly
-			data, but will use interpolation.
+			Use <mark>minutely_15</mark> to request data at 15-minute intervals. The
+			<a class="text-link underline" href="/en/docs#15_minutely_parameter_definition"
+				>15-minute variable comparison</a
+			> lists the fields ICON-D2 and ICON-D2 RUC provide at this interval in Central Europe.
+			Where only hourly data is available, the API interpolates it to 15-minute intervals.
 		</p>
 		<div class="-mx-6 overflow-auto md:ml-0 lg:mx-0">
 			<table class="docs-table w-full min-w-250">

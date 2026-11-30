@@ -491,6 +491,9 @@ paths:
                 - wind_direction_100m
                 - wind_gusts_10m
                 - visibility
+                - hail
+                - convective_inhibition
+                - updraft
                 - cape
                 - lightning_potential
                 - is_day
@@ -3553,6 +3556,21 @@ paths:
                         items:
                           type: number
                           format: float
+                      hail:
+                        type: array
+                        items:
+                          type: number
+                          format: float
+                      convective_inhibition:
+                        type: array
+                        items:
+                          type: number
+                          format: float
+                      updraft:
+                        type: array
+                        items:
+                          type: number
+                          format: float
                       cape:
                         type: array
                         items:
@@ -3617,6 +3635,12 @@ paths:
                       wind_gusts_10m:
                         type: string
                       visibility:
+                        type: string
+                      hail:
+                        type: string
+                      convective_inhibition:
+                        type: string
+                      updraft:
                         type: string
                       cape:
                         type: string
