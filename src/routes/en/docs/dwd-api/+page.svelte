@@ -456,7 +456,7 @@
 								Global
 							</div>
 						</td>
-						<td>0.1° (~11 km)</td>
+						<td>13 km</td>
 						<td>Hourly<small class="text-muted-foreground">, 3-hourly after 78 hours</small></td>
 						<td>7.5 days</td>
 						<td>Every 6 hours</td>
@@ -477,13 +477,13 @@
 								Europe
 							</div>
 						</td>
-						<td>0.0625° (~7 km)</td>
+						<td>6.5 km</td>
 						<td>Hourly<small class="text-muted-foreground">, 3-hourly after 78 hours</small></td>
 						<td>5 days</td>
 						<td>Every 3 hours</td>
 					</tr>
 					<tr>
-						<th scope="row">ICON D2</th>
+						<th scope="row">ICON-D2</th>
 						<td>
 							<div class="flex items-center gap-2">
 								<div class="flex w-[94px] shrink-0 items-center gap-2">
@@ -512,14 +512,54 @@
 								Central Europe
 							</div>
 						</td>
-						<td>0.02° (~2 km)</td>
-						<td>15-Minutely</td>
-						<td>2 days</td>
+						<td>2.1 km</td>
+						<td class="whitespace-nowrap">Hourly / 15 min</td>
+						<td>48 hours</td>
 						<td>Every 3 hours</td>
+					</tr>
+					<tr>
+						<th scope="row">ICON-D2 RUC</th>
+						<td>
+							<div class="flex items-center gap-2">
+								<div class="flex w-[94px] shrink-0 items-center gap-2">
+									<img
+										height="26"
+										width="26"
+										src="/images/country-flags/de.svg"
+										alt="Germany"
+										title="Germany"
+									/>
+									<img
+										height="26"
+										width="26"
+										src="/images/country-flags/ch.svg"
+										alt="Switzerland"
+										title="Switzerland"
+									/>
+									<img
+										height="26"
+										width="26"
+										src="/images/country-flags/at.svg"
+										alt="Austria"
+										title="Austria"
+									/>
+								</div>
+								Central Europe
+							</div>
+						</td>
+						<td>2.1 km</td>
+						<td class="whitespace-nowrap">Hourly / 15 min</td>
+						<td>27 hours</td>
+						<td>Every hour</td>
 					</tr>
 				</tbody>
 			</table>
 		</div>
+		<p class="mt-4">
+			In Central Europe, <mark>dwd_icon_d2</mark>, <mark>dwd_icon_seamless</mark> and
+			<mark>best_match</mark> include RUC where available. For RUC alone, use
+			<mark>models=dwd_icon_d2_ruc_native</mark>.
+		</p>
 
 		<ZoomableImageGallery class="mt-3 grid grid-cols-1 gap-3 md:mt-6 md:gap-6 lg:grid-cols-2">
 			<ModelAreaImage
@@ -1140,13 +1180,11 @@
 	>
 	<div class="mt-2 md:mt-4">
 		<p>
-			The parameter <mark>&minutely_15=</mark> can be used to get 15-minutely data. This data is based
-			on the ICON-D2 model which is only available in Central Europe. If 15-minutely data is requested
-			for locations outside Central Europe, data is interpolated from 1-hourly to 15-minutely.
-		</p>
-		<p>
-			15-minutely data can be requested for other weather variables that are available for hourly
-			data, but will use interpolation.
+			Use <mark>minutely_15</mark> to request data at 15-minute intervals. The
+			<a class="text-link underline" href="/en/docs#15_minutely_parameter_definition"
+				>15-minute variable comparison</a
+			> lists the fields ICON-D2 and ICON-D2 RUC provide at this interval in Central Europe. Where only
+			hourly data is available, the API interpolates it to 15-minute intervals.
 		</p>
 		<div class="-mx-6 overflow-auto md:ml-0 lg:mx-0">
 			<table class="docs-table w-full min-w-250">

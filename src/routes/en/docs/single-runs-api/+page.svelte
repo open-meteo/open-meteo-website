@@ -422,10 +422,11 @@
 				backtesting workflows.
 			</p>
 			<p>
-				The Single Runs API preserves this structure. Each run is stored and retrievable
+				The Single Runs API preserves this structure. Each archived run is stored and retrievable
 				independently, so you can request the exact forecast issued at a specific initialisation
 				time. The <mark>&run=</mark> parameter identifies the run by its UTC initialisation
-				datetime, e.g. <mark>&run=2025-09-01T00:00</mark>.
+				datetime, e.g. <mark>&run=2025-09-01T00:00</mark>. We archive at most one run per model
+				every three hours.
 			</p>
 			<p>
 				The <mark>&run=</mark> parameter specifies the model's <strong>initialisation time</strong>
