@@ -1996,9 +1996,9 @@
 						<td>Instant for clouds and fog, preceding hour for precipitation</td>
 						<td>WMO code</td>
 						<td
-							>Weather condition as a WMO code (see table below). For example, a rain code at
-							14:00 reflects precipitation accumulated from 13:00 to 14:00. The rain may have
-							stopped by 14:00.</td
+							>Weather condition as a WMO code (see table below). For example, a rain code at 14:00
+							reflects precipitation accumulated from 13:00 to 14:00. The rain may have stopped by
+							14:00.</td
 						>
 					</tr>
 					<tr>
