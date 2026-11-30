@@ -919,7 +919,7 @@
 					</tr>
 					<tr>
 						<th scope="row">weather_code</th>
-						<td>Instant</td>
+						<td>Instant for clouds and fog, preceding time step for precipitation</td>
 						<td>WMO code</td>
 						<td
 							>Weather condition as a numeric code. Follow WMO weather interpretation codes. See

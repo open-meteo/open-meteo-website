@@ -1993,11 +1993,12 @@
 					</tr>
 					<tr>
 						<th scope="row">weather_code</th>
-						<td>Instant</td>
+						<td>Instant for clouds and fog, preceding hour for precipitation</td>
 						<td>WMO code</td>
 						<td
-							>Weather condition as a numeric code. Follow WMO weather interpretation codes. See
-							table below for details.</td
+							>Weather condition as a WMO code (see table below). For example, a rain code at
+							14:00 reflects precipitation accumulated from 13:00 to 14:00. The rain may have
+							stopped by 14:00.</td
 						>
 					</tr>
 					<tr>
@@ -2254,7 +2255,7 @@
 					</tr>
 					<tr>
 						<th scope="row">weather_code</th>
-						<td>Instant</td>
+						<td>Instant for clouds and fog, preceding 15 minutes for precipitation</td>
 						<td>WMO code</td>
 						<td></td>
 						<td>x</td>
