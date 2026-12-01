@@ -1,11 +1,9 @@
 <script lang="ts">
-	import { splitDiscontinued } from '#lib/utils/model-label.js';
-
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import { Label } from '#lib/components/ui/label/index.js';
 
 	interface Props {
-		groups: { value: string; label: string }[][];
+		groups: { value: string; label: string; caption?: string }[][];
 		/** The bound selection array, e.g. `$params.hourly` */
 		values: string[] | undefined;
 		/** DOM id suffix: `hourly`, `daily`, `current`, `model`, `minutely_15`, ... */
@@ -41,12 +39,16 @@
 <div class={className}>
 	{#each groups as group, i (i)}
 		<div class={groupClass}>
-			{#each group as { value, label } (value)}
-				{@const { name, note } = splitDiscontinued(label)}
-				<div class="group flex items-center" title={label}>
+			{#each group as { value, label, caption } (value)}
+				<div
+					class="group flex {caption ? 'items-start' : 'items-center'}"
+					title={caption ? `${label} — ${caption}` : label}
+				>
 					<Checkbox
 						id="{value}_{idSuffix}"
-						class="bg-muted/50 border-border-dark cursor-pointer duration-100 group-hover:border-current"
+						class="bg-muted/50 border-border-dark cursor-pointer duration-100 group-hover:border-current {caption
+							? 'mt-0.5'
+							: ''}"
 						{value}
 						disabled={isDisabled?.(value) ?? false}
 						checked={values?.includes(value)}
@@ -56,10 +58,12 @@
 					<Label
 						id="{value}_{idSuffix}_label"
 						for="{value}_{idSuffix}"
-						class="cursor-pointer truncate py-[0.1rem] pl-[0.42rem]"
-						>{#if htmlLabels}{@html label}{:else}{name}{#if note}<span
-									class="text-muted-foreground ml-1">{note}</span
-								>{/if}{/if}</Label
+						class="cursor-pointer py-[0.1rem] pl-[0.42rem] {caption
+							? 'leading-5 whitespace-normal'
+							: 'truncate'}"
+						>{#if htmlLabels}{@html label}{:else}{label}{/if}{#if caption}
+							<span class="text-muted-foreground block text-xs leading-tight">{caption}</span
+							>{/if}</Label
 					>
 				</div>
 			{/each}

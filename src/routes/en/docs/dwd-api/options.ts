@@ -23,7 +23,11 @@ export const hourly = [
 		{ value: 'cloud_cover_low', label: 'Cloud Cover Low' },
 		{ value: 'cloud_cover_mid', label: 'Cloud Cover Mid' },
 		{ value: 'cloud_cover_high', label: 'Cloud Cover High' },
-		{ value: 'visibility', label: 'Visibility' },
+		{
+			value: 'visibility',
+			label: 'Visibility',
+			caption: 'Historical data before 30 Nov 2026 only'
+		},
 		{ value: 'evapotranspiration', label: 'Evapotranspiration' },
 		{ value: 'et0_fao_evapotranspiration', label: 'Reference Evapotranspiration (ET₀)' },
 		{ value: 'vapour_pressure_deficit', label: 'Vapour Pressure Deficit' }
@@ -91,12 +95,20 @@ export const additionalVariables = [
 export const models = [
 	[
 		{ value: 'dwd_icon_seamless', label: 'DWD ICON Seamless' },
-		{ value: 'dwd_icon_global', label: 'DWD ICON Global (Native grid from 2026-11-30)' },
+		{
+			value: 'dwd_icon_global',
+			label: 'DWD ICON Global',
+			caption: 'Native grid since 30 Nov 2026'
+		},
 		{ value: 'dwd_icon_global_native', label: 'DWD ICON Global Native' },
-		{ value: 'dwd_aicon_global_native', label: 'DWD AICON Global Native' },
-		{ value: 'dwd_icon_eu', label: 'DWD ICON EU (Native grid from 2026-11-30)' },
-		{ value: 'dwd_icon_eu_native', label: 'DWD ICON EU Native' },
-		{ value: 'dwd_icon_d2', label: 'DWD ICON D2 (Native grid from 2026-11-30)' },
+		{ value: 'dwd_aicon_global_native', label: 'DWD AICON Global Native' }
+	],
+	[
+		{ value: 'dwd_icon_eu', label: 'DWD ICON EU', caption: 'Native grid since 30 Nov 2026' },
+		{ value: 'dwd_icon_eu_native', label: 'DWD ICON EU Native' }
+	],
+	[
+		{ value: 'dwd_icon_d2', label: 'DWD ICON D2', caption: 'Native grid since 30 Nov 2026' },
 		{ value: 'dwd_icon_d2_native', label: 'DWD ICON D2 Native' },
 		{ value: 'dwd_icon_d2_ruc_native', label: 'DWD ICON D2 RUC Native' }
 	]

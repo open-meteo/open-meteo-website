@@ -104,7 +104,8 @@ export const models = [
 		{ value: 'geosphere_claef_austria', label: 'GeoSphere C-LAEF Austria' },
 		{
 			value: 'geosphere_arome_austria',
-			label: 'GeoSphere AROME Austria (Discontinued 2026-11-04)'
+			label: 'GeoSphere AROME Austria',
+			caption: 'Discontinued 2026-11-04'
 		}
 	]
 ];
