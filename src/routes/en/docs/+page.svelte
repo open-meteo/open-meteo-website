@@ -12,7 +12,6 @@
 		countPressureVariables,
 		countVariables
 	} from '#lib/utils/meteo.js';
-	import { splitDiscontinued } from '#lib/utils/model-label.js';
 	import { slide } from '#lib/utils/transitions.js';
 
 	import WeatherForecastError from '#lib/components/code/docs/weather-forecast-error.svx';
@@ -520,42 +519,13 @@
 				title="Weather models"
 				count={countVariables(models, $params.models)}
 			>
-				<div class="mt-2 grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-					{#each models as group, i (i)}
-						<div class="mb-3">
-							{#each group as { value, label } (value)}
-								{@const { name, note } = splitDiscontinued(label)}
-								<div class="group flex items-center" title={label}>
-									<Checkbox
-										id="{value}_model"
-										class="bg-muted/50 border-border-dark cursor-pointer duration-100 group-hover:border-current"
-										{value}
-										checked={$params.models?.includes(value)}
-										aria-labelledby="{value}_label"
-										onCheckedChange={() => {
-											if (Array.isArray($params.models))
-												if ($params.models?.includes(value)) {
-													$params.models = $params.models.filter((item: string) => {
-														return item !== value;
-													});
-												} else if ($params.models) {
-													$params.models.push(value);
-													$params.models = $params.models;
-												}
-										}}
-									/>
-									<Label
-										id="{value}_model_label"
-										for="{value}_model"
-										class="cursor-pointer truncate py-[0.1rem] pl-[0.42rem]"
-										>{name}{#if note}<span class="text-muted-foreground ml-1">{note}</span
-											>{/if}</Label
-									>
-								</div>
-							{/each}
-						</div>
-					{/each}
-				</div>
+				<VariableCheckboxGroups
+					class="mt-2 grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
+					groupClass="mb-3"
+					groups={models}
+					bind:values={$params.models}
+					idSuffix="model"
+				/>
 				<div>
 					<small class="text-muted-foreground"
 						>Note: The default <mark>Best Match</mark> provides the best forecast for any given

@@ -269,8 +269,7 @@
 				count={countVariables(models, $params.models)}
 			>
 				<VariableCheckboxGroups
-					class="mt-2 grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
-					groupClass="mb-3"
+					class="my-3 grid gap-3 md:grid-cols-3 md:gap-x-6"
 					groups={models}
 					bind:values={$params.models}
 					idSuffix="model"
