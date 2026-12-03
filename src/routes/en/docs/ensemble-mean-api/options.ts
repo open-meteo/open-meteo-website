@@ -64,8 +64,8 @@ const modelVariables: Record<string, string[]> = {
 	ncep_hgefs025_ensemble_mean: gfs025_variables,
 	ecmwf_ifs025_ensemble_mean: ecmwf_ifs025_variables,
 	ecmwf_aifs025_ensemble_mean: ecmwf_aifs025_variables,
-	ecmwf_ifs_europe_ensemble: ecmwf_ifs_europe_variables,
-	ecmwf_aifs_europe_ensemble: ecmwf_aifs_europe_variables,
+	ecmwf_ifs_europe_ensemble_mean: ecmwf_ifs_europe_variables,
+	ecmwf_aifs_europe_ensemble_mean: ecmwf_aifs_europe_variables,
 	ukmo_global_ensemble_mean_20km: ukmo_variables,
 	ukmo_uk_ensemble_mean_2km: ukmo_2km_variables,
 	cmc_gem_geps_ensemble_mean: gem_global_variables,
@@ -128,9 +128,15 @@ export const models = [
 	],
 	[
 		{ value: 'ecmwf_ifs025_ensemble_mean', label: 'ECMWF IFS 0.25° Ensemble Mean' },
-		{ value: 'ecmwf_ifs_europe_ensemble', label: 'ECMWF IFS 9 km (O1280) Europe Ensemble Mean' },
+		{
+			value: 'ecmwf_ifs_europe_ensemble_mean',
+			label: 'ECMWF IFS 9 km (O1280) Europe Ensemble Mean'
+		},
 		{ value: 'ecmwf_aifs025_ensemble_mean', label: 'ECMWF AIFS 0.25° Ensemble Mean' },
-		{ value: 'ecmwf_aifs_europe_ensemble', label: 'ECMWF AIFS 31 km (N320) Europe Ensemble Mean' }
+		{
+			value: 'ecmwf_aifs_europe_ensemble_mean',
+			label: 'ECMWF AIFS 31 km (N320) Europe Ensemble Mean'
+		}
 	],
 	[
 		{ value: 'ukmo_global_ensemble_mean_20km', label: 'UK MetOffice Global 20km Mean' },
