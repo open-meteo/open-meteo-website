@@ -1,23 +1,26 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { SvelteDate } from 'svelte/reactivity';
-	import { slide } from 'svelte/transition';
 
 	import { urlHashStore } from '#lib/stores/url-hash-store.js';
 
 	import { countPressureVariables, countVariables } from '#lib/utils/meteo.js';
+	import { slide } from '#lib/utils/transitions.js';
 
 	import * as Accordion from '#lib/components/ui/accordion/index.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 
 	import AccordionItem from '#lib/components/accordion/accordion-item.svelte';
+	import ApiModeDescription from '#lib/components/api-mode/api-mode-description.svelte';
+	import ApiModeSelector from '#lib/components/api-mode/api-mode-selector.svelte';
+	import ApiModeTimeSelector from '#lib/components/api-mode/api-mode-time-selector.svelte';
+	import { apiModeFormAction } from '#lib/components/api-mode/utils.js';
 	import LicenceSelector from '#lib/components/licence/licence-selector.svelte';
 	import LocationSelection from '#lib/components/location/location-selection.svelte';
 	import PressureVariablesSelector from '#lib/components/pressure/pressure-variables-selector.svelte';
 	import ResultsPreview from '#lib/components/response/results-preview.svelte';
 	import AdditionalOptionsSelects from '#lib/components/select/additional-options-selects.svelte';
 	import Settings from '#lib/components/settings/settings.svelte';
-	import TimeSelector from '#lib/components/time/time-selector.svelte';
 	import VariableCheckboxGroups from '#lib/components/variables/variable-checkbox-groups.svelte';
 
 	import {
@@ -42,6 +45,8 @@
 		latitude: [46.0569],
 		longitude: [14.5058],
 		...defaultParameters,
+		api_mode: 'forecast',
+		run: '',
 		hourly: ['temperature_2m']
 	});
 
@@ -103,17 +108,26 @@
 	/>
 </svelte:head>
 
-<form method="get" action="https://api.open-meteo.com/v1/forecast">
+<form
+	method="get"
+	action={apiModeFormAction($params.api_mode, 'https://api.open-meteo.com/v1/forecast')}
+>
 	<LocationSelection bind:params={$params} />
 
-	<!-- TIME -->
-	<TimeSelector
-		bind:params={$params}
-		{beginDate}
-		{lastDate}
-		{pastDaysOptions}
-		{forecastDaysOptions}
-	/>
+	<!-- API MODE & TIME -->
+	<div class="mt-6 grid grid-cols-1 items-start gap-x-6 gap-y-4 lg:grid-cols-2">
+		<div>
+			<ApiModeSelector bind:params={$params} />
+			<ApiModeTimeSelector
+				bind:params={$params}
+				{beginDate}
+				{lastDate}
+				{pastDaysOptions}
+				{forecastDaysOptions}
+			/>
+		</div>
+		<ApiModeDescription bind:params={$params} {forecastDaysOptions} />
+	</div>
 
 	<!-- HOURLY -->
 	<div class="mt-6 md:mt-12">
@@ -222,7 +236,9 @@
 	</div>
 
 	<!-- LICENSE -->
-	<div class="mt-3 md:mt-6"><LicenceSelector /></div>
+	<div class="mt-3 md:mt-6">
+		<LicenceSelector requires_professional_plan={$params.api_mode !== 'forecast'} />
+	</div>
 </form>
 
 <!-- RESULT -->
@@ -432,6 +448,20 @@
 				<mark>arso_inca_slovenia_1km</mark>). ALADIN forecasts cover 72 hours (3 days). Selecting
 				longer horizons with <mark>arso_seamless</mark> or <mark>arso_aladin_seamless</mark> fills remaining
 				days using ALADIN and ECMWF IFS; standalone models return null values beyond their native horizon.
+			</li>
+			<li>
+				<strong>30-Minute Nowcasts:</strong> Use <mark>temporal_resolution=minutely_30</mark> with
+				<mark>arso_seamless</mark> or <mark>arso_inca_slovenia_1km</mark> (or
+				<mark>temporal_resolution=native</mark> with <mark>arso_inca_slovenia_1km_30min</mark>) to
+				retrieve 30-minute INCA precipitation and cloud cover. Note that standalone
+				<mark>arso_inca_slovenia_1km_30min</mark> only provides <mark>precipitation</mark> and
+				<mark>cloud_cover</mark>; derived rain/snowfall and weather codes require
+				<mark>arso_inca_slovenia_1km</mark> or <mark>arso_seamless</mark>.
+			</li>
+			<li>
+				<strong>Precipitation Probability:</strong> Only available in <mark>arso_seamless</mark> and
+				<mark>arso_aladin_seamless</mark> (sourced from ECMWF IFS Ensemble); standalone ARSO models return
+				null values for precipitation probability.
 			</li>
 		</ul>
 	</div>
