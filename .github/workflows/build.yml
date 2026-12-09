@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: '.nvmrc'
@@ -29,3 +31,5 @@ jobs:
         run: npm run build
       - name: Rename index files
         run: npm run rename_index_files
+permissions:
+  contents: read
