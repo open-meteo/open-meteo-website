@@ -406,8 +406,8 @@
 	<div class="mt-2 md:mt-4">
 		<p>
 			This API uses global DWD ICON weather forecast and combines them with high-resolution ICON
-			Europe and Central Europe forecasts. There is also AICON global with same grid and resolution
-            than ICON global. Information about DWD weather models is available <a
+			Europe and Central Europe forecasts. There is also AICON global with same grid and 
+			resolution than ICON global. Information about DWD weather models is available <a
 				href="https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html"
 				target="_blank">here</a
 			>. For ICON Global and Europe, values are interpolated from 3-hourly to 1-hourly after 78
@@ -474,7 +474,10 @@
 						</td>
 						<td>13 km</td>
 						<td>3-Hourly<small class="text-muted-foreground"></td>
-						<td>7.5 days<small class="text-muted-foreground">,  for 00 and 12 runs;</small> 5 days<small class="text-muted-foreground">,  for 06 and 18 runs</small></td>
+						<td>
+							7.5 days<small class="text-muted-foreground">,  for 00 and 12 runs;</small> 
+							5 days<small class="text-muted-foreground">,  for 06 and 18 runs</small>
+						</td>
 						<td>Every 6 hours</td>
 					</tr>
 					<tr>
