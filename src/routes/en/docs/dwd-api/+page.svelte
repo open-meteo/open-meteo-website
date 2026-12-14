@@ -413,6 +413,13 @@
 			hours. 15-minutely data is only available for a small number of weather variables and only in
 			Central Europe.
 		</p>
+		<p>
+			DWD also runs AICON, its machine-learning global model, on the same 13 km grid as ICON Global.
+			It is available as <mark>dwd_aicon_global_native</mark> and is not part of
+			<mark>dwd_icon_seamless</mark>. AICON only provides temperature, humidity, pressure,
+			precipitation and 10 m wind, along with the variables derived from them. All other weather
+			variables are empty. Its data is 3-hourly and interpolated to 1-hourly values.
+		</p>
 		<p class="mb-4">
 			On 30 November 2026, <mark>dwd_icon_global</mark>, <mark>dwd_icon_eu</mark> and
 			<mark>dwd_icon_d2</mark> switched from regular latitude-longitude grids to native ICON grids.
@@ -457,6 +464,27 @@
 						<td>13 km</td>
 						<td>Hourly<small class="text-muted-foreground">, 3-hourly after 78 hours</small></td>
 						<td>7.5 days</td>
+						<td>Every 6 hours</td>
+					</tr>
+					<tr>
+						<th scope="row">AICON Global</th>
+						<td>
+							<div class="flex items-center gap-2">
+								<div class="flex w-[94px] shrink-0 items-center gap-2">
+									<div class="flex h-[26px] w-[26px] items-center justify-center text-[23px]">
+										🌍
+									</div>
+								</div>
+								Global
+							</div>
+						</td>
+						<td>13 km</td>
+						<td>3-hourly</td>
+						<td>
+							7.5 days<small class="text-muted-foreground"
+								>, 5 days for the 06 and 18 UTC runs</small
+							>
+						</td>
 						<td>Every 6 hours</td>
 					</tr>
 					<tr>
