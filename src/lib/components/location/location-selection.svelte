@@ -359,7 +359,9 @@
 								</div>
 							{/if}
 						</div>
-						<div class="relative flex items-center">
+						<!-- top-aligned: a hint under latitude or longitude makes the row taller,
+						     and the select has to stay on the line of the inputs -->
+						<div class="relative flex items-start">
 							<Select.Root name="timezone" type="single" bind:value={params.timezone}>
 								<Select.Trigger id="timezone-{index}" class="h-12 cursor-pointer pt-6 [&_svg]:mb-3"
 									>{timeZone?.label}</Select.Trigger
