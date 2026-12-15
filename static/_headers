@@ -1,0 +1,17 @@
+# Headers for Cloudflare Workers static assets. Pages added these three to every
+# response by itself, Workers does not. The first one lets other sites load the
+# OpenAPI files from the browser.
+/*
+  Access-Control-Allow-Origin: *
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+
+# Workers makes browsers revalidate every file. Images keep the 4 hours they had
+# on Pages. Do not add a long lifetime for /_app/immutable: it would also apply to
+# the 404 of a script that is briefly missing during a deployment.
+/images/*
+  Cache-Control: public, max-age=14400
+
+# Keep previews out of search engines, also something Pages did by itself
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
