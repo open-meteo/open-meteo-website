@@ -5,27 +5,8 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { execSync } from 'child_process';
 import { type MdsvexOptions, mdsvex } from 'mdsvex';
-import { visualizer } from 'rollup-plugin-visualizer';
 import { createHighlighter } from 'shiki';
-import { type UserConfig, defineConfig } from 'vite';
-
-function replaceChunkNames() {
-	return {
-		name: 'replace-chunk-names-plugin',
-		apply: 'build' as const,
-		config(config: UserConfig) {
-			const output = config.environments?.client?.build?.rolldownOptions?.output;
-			if (output && !Array.isArray(output)) {
-				const { chunkFileNames } = output;
-				if (typeof chunkFileNames === 'function') {
-					output.chunkFileNames = (chunk) =>
-						chunkFileNames(chunk).replace('[hash]', `[name].[hash].chunk`);
-				}
-			}
-			return config;
-		}
-	};
-}
+import { defineConfig } from 'vite';
 
 // The version name MUST be deterministic: it is baked into both the
 // prerendered HTML and the client bundle, and Vite evaluates this config more
@@ -80,11 +61,6 @@ export default defineConfig({
 			},
 			output: { bundleStrategy: 'split' }
 		}),
-		svg(),
-		replaceChunkNames(),
-		visualizer({
-			filename: 'build-stats.json',
-			template: 'raw-data'
-		})
+		svg()
 	]
 });
