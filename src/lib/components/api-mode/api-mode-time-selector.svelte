@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { SvelteDate } from 'svelte/reactivity';
 
+	import { daysFromToday, yearRanges } from '#lib/utils/date.js';
 	import { fade, fadeOutAbsolute } from '#lib/utils/transitions.js';
 
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -37,19 +38,7 @@
 	const historicalBeginDate = new Date('2016-01-01');
 	const historicalLastDate = new Date();
 
-	const historicalEndDefault = (() => {
-		const d = new SvelteDate();
-		d.setDate(d.getDate() - 2);
-		return d.toISOString().split('T')[0];
-	})();
-
-	const quickYears = (() => {
-		const years = [];
-		for (let year = 2022; year <= historicalLastDate.getFullYear(); year++) {
-			years.push(year);
-		}
-		return years;
-	})();
+	const quickYears = yearRanges(2022, daysFromToday(-2));
 
 	// Single Run mode: most recent 6-hourly runs, one step behind the current
 	// interval so the suggested runs are likely disseminated already
@@ -78,18 +67,16 @@
 				out:fadeOutAbsolute={{ duration: 200 }}
 				class="flex items-center gap-2"
 			>
-				{#each quickYears as year (year)}
-					{@const yearEnd =
-						year === historicalLastDate.getFullYear() ? historicalEndDefault : `${year}-12-31`}
+				{#each quickYears as { year, start, end } (year)}
 					<Button
 						variant="outline"
 						class="border-primary text-primary hover:bg-primary hover:text-white! dark:text-[#3888ff] {params.start_date ===
-							`${year}-01-01` && params.end_date === yearEnd
+							start && params.end_date === end
 							? 'bg-primary text-white! dark:text-white!'
 							: ''}"
 						onclick={() => {
-							params.start_date = `${year}-01-01`;
-							params.end_date = yearEnd;
+							params.start_date = start;
+							params.end_date = end;
 						}}>{year}</Button
 					>
 				{/each}

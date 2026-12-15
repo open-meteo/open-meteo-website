@@ -1,22 +1,37 @@
+import { prefersReducedMotion } from 'svelte/motion';
 import { get } from 'svelte/store';
-import { fade as svelteFade, scale as svelteScale, slide as svelteSlide } from 'svelte/transition';
+import {
+	fade as svelteFade,
+	fly as svelteFly,
+	scale as svelteScale,
+	slide as svelteSlide
+} from 'svelte/transition';
 
 import { animationsDisabled } from '#lib/stores/settings.js';
 
-import type { FadeParams, ScaleParams, SlideParams, TransitionConfig } from 'svelte/transition';
+import type {
+	FadeParams,
+	FlyParams,
+	ScaleParams,
+	SlideParams,
+	TransitionConfig
+} from 'svelte/transition';
+
+const noMotion = () => get(animationsDisabled) || prefersReducedMotion.current;
 
 /**
  * Svelte transitions run from JS, so the global `html.no-animations` CSS
  * kill-switch cannot reach them. These wrappers make every transition
- * instant while the user has animations disabled — import them instead of
- * `svelte/transition`.
+ * instant while the user has animations disabled, here or in their system
+ * settings — import them instead of `svelte/transition`.
  */
 const gated =
 	<P>(transition: (node: HTMLElement, params?: P) => TransitionConfig) =>
 	(node: HTMLElement, params?: P): TransitionConfig =>
-		get(animationsDisabled) ? { duration: 0 } : transition(node, params);
+		noMotion() ? { duration: 0 } : transition(node, params);
 
 export const fade = gated<FadeParams>(svelteFade);
+export const fly = gated<FlyParams>(svelteFly);
 export const slide = gated<SlideParams>(svelteSlide);
 export const scale = gated<ScaleParams>(svelteScale);
 
@@ -27,9 +42,14 @@ export const scale = gated<ScaleParams>(svelteScale);
  * (`AnimateHeight` provides this), which also animates the height difference.
  */
 export const fadeOutAbsolute = (node: HTMLElement, params?: FadeParams): TransitionConfig => {
-	if (get(animationsDisabled)) return { duration: 0 };
-	node.style.position = 'absolute';
-	node.style.top = '0';
-	node.style.insetInline = '0';
-	return svelteFade(node, params);
+	if (noMotion()) return { duration: 0 };
+	// Svelte keeps the node inert while it leaves. When the fade is cancelled
+	// because the node is shown again, it has to return to the layout flow.
+	const position = () => {
+		node.style.position = node.inert ? 'absolute' : '';
+		node.style.top = node.inert ? '0' : '';
+		node.style.insetInline = node.inert ? '0' : '';
+	};
+	position();
+	return { ...svelteFade(node, params), tick: position };
 };

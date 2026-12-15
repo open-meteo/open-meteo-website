@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { SvelteDate } from 'svelte/reactivity';
 
 	import { browser } from '$app/env';
 
-	import { debounce, todayUTC } from '#lib/utils/index.js';
-	import { slide } from '#lib/utils/transitions.js';
+	import { type Picking, daysFromToday, parseDateInput, toISODate } from '#lib/utils/date.js';
+	import { todayUTC } from '#lib/utils/index.js';
 
-	import { Input } from '#lib/components/ui/input/index.js';
-	import { Label } from '#lib/components/ui/label/index.js';
 	import * as Popover from '#lib/components/ui/popover/index.js';
 
+	import DateField from './date-field.svelte';
 	import RangeCalendar from './range-calendar-custom.svelte';
 
 	interface Props {
@@ -27,26 +25,41 @@
 		end_date = $bindable()
 	}: Props = $props();
 
+	// whole days, so the limits do not depend on the time of day
+	const min = $derived(toISODate(beginDate));
+	const max = $derived(toISODate(lastDate));
+
 	$effect(() => {
 		if (!start_date) {
-			let date = new SvelteDate();
-			date.setUTCDate(date.getUTCDate() - 7);
-
-			start_date = date.toISOString().split('T')[0];
+			const date = daysFromToday(-7);
+			start_date = date < min ? min : date;
 		}
 
 		if (!end_date) {
-			let date = new SvelteDate();
-			date.setUTCDate(date.getUTCDate() + 7);
-			if (date.getTime() > lastDate.getTime()) {
-				date = new SvelteDate(lastDate);
-			}
-			end_date = date.toISOString().split('T')[0];
+			const date = daysFromToday(7);
+			end_date = date > max ? max : date;
 		}
 	});
 
-	let inputDiv: HTMLElement | undefined = $state();
+	const isValid = (date: string) => {
+		const parsed = parseDateInput(date);
+		return parsed !== undefined && parsed >= min && parsed <= max;
+	};
+	const startError = $derived(
+		start_date && !isValid(start_date) ? 'Start date invalid' : undefined
+	);
+	const endError = $derived.by(() => {
+		if (!end_date) return undefined;
+		if (!isValid(end_date)) return 'End date invalid';
+		return start_date && !startError && end_date < start_date
+			? 'End date before Start date'
+			: undefined;
+	});
+
+	let fields: HTMLElement | null = $state(null);
+	let content: HTMLElement | null = $state(null);
 	let popoverOpen = $state(false);
+	let picking: Picking = $state('start');
 
 	onMount(() => {
 		if (browser) {
@@ -63,166 +76,76 @@
 				}
 			);
 
-			if (inputDiv) observer.observe(inputDiv);
+			if (fields) observer.observe(fields);
 
 			return () => observer.disconnect();
 		}
 	});
 
-	let inputFields: HTMLElement | null = $state(null);
-	let selectStartDate = $state(true);
+	const side = $derived(picking === 'start' ? 'start' : 'end');
+
+	// The fields keep the focus while the calendar is open, so dates can be typed.
+	// Arrow down moves it into the calendar, escape moves it back.
+	let focusOnOpen = false;
+	const focusCalendar = () => {
+		const calendar = content?.querySelector(`[data-side="${side}"]`);
+		const day = calendar?.querySelector<HTMLElement>('[data-selected]:not(:disabled)');
+		(day ?? calendar?.querySelector<HTMLElement>('button:not(:disabled)'))?.focus({
+			preventScroll: true
+		});
+	};
+	const openCalendar = (moveFocus: boolean) => {
+		if (popoverOpen) {
+			if (moveFocus) focusCalendar();
+			return;
+		}
+		focusOnOpen = moveFocus;
+		popoverOpen = true;
+	};
 </script>
 
 <div>
 	<Popover.Root bind:open={popoverOpen}>
-		<!-- type="button" keeps clicks from submitting the surrounding GET form -->
-		<button
-			bind:this={inputFields}
-			type="button"
-			class="relative flex w-full cursor-pointer flex-col gap-x-6 gap-y-3 md:flex-row"
-			onclick={() => {
-				if (!popoverOpen) {
-					popoverOpen = true;
-				}
-			}}
-		>
-			<div
-				bind:this={inputDiv}
-				class="border-border ring-offset-background relative flex h-12 w-full rounded-md border px-3 pt-6 {popoverOpen &&
-				selectStartDate
-					? 'ring-ring ring-2 ring-offset-2'
-					: ''}"
-			>
-				<svg
-					class="lucide lucide-calendar mr-1 -mt-2 self-center"
-					xmlns="http://www.w3.org/2000/svg"
-					width="16"
-					height="16"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.65"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				>
-					<path d="M8 2v4" />
-					<path d="M16 2v4" />
-					<rect width="18" height="18" x="3" y="4" rx="2" />
-					<path d="M3 10h18" />
-				</svg>
-
-				<Input
-					id="start_date_input"
-					class="m-0 h-[unset] -mt-2 border-none p-0 ring-0! ring-offset-0!"
-					type="text"
-					value={start_date}
-					onfocus={() => {
-						selectStartDate = true;
-					}}
-					oninput={debounce((e: Event & { currentTarget: HTMLInputElement }) => {
-						let target = e.target as HTMLInputElement;
-						if (
-							target &&
-							String(new Date(target.value)) !== 'Invalid Date' &&
-							new Date(target.value).getUTCFullYear() >= 1940
-						) {
-							start_date = new Date(target.value).toISOString().split('T')[0];
-						}
-					}, 700)}
-					placeholder="Pick a start date"
-				/>
-				<Label class="text-muted-foreground absolute top-[0.35rem] left-2 z-10 px-1 text-xs"
-					>Start date</Label
-				>
-			</div>
-			{#if (start_date && new Date(start_date).getTime() < beginDate.getTime() - 24 * 60 * 60 * 1000) || (start_date && new Date(start_date).getTime() > lastDate.getTime() + 24 * 60 * 60 * 1000)}
-				<div
-					transition:slide
-					class="-my-1 flex text-sm text-red-800 md:absolute md:top-14 md:left-3"
-				>
-					Start date invalid
-				</div>
-			{/if}
-			<div
-				class="border-border ring-offset-background relative flex h-12 w-full rounded-md border px-3 pt-6 {popoverOpen &&
-				!selectStartDate
-					? 'ring-ring ring-2 ring-offset-2'
-					: ''}"
-			>
-				<svg
-					class="lucide lucide-calendar mr-1 -mt-2 self-center"
-					xmlns="http://www.w3.org/2000/svg"
-					width="16"
-					height="16"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.65"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				>
-					<path d="M8 2v4" />
-					<path d="M16 2v4" />
-					<rect width="18" height="18" x="3" y="4" rx="2" />
-					<path d="M3 10h18" />
-				</svg>
-
-				<Input
-					id="end_date_input"
-					class="m-0 h-[unset] -mt-2 border-none p-0 ring-0! ring-offset-0!"
-					type="text"
-					value={end_date}
-					onfocus={() => {
-						selectStartDate = false;
-					}}
-					oninput={debounce((e: Event & { currentTarget: HTMLInputElement }) => {
-						let target = e.target as HTMLInputElement;
-						if (
-							target &&
-							String(new Date(target.value)) !== 'Invalid Date' &&
-							new Date(target.value).getUTCFullYear() >= 1940
-						) {
-							end_date = new Date(target.value).toISOString().split('T')[0];
-						}
-					}, 700)}
-					placeholder="Pick an end date"
-				/>
-				<Label class="text-muted-foreground absolute top-[0.35rem] left-2 z-10 px-1 text-xs"
-					>End date</Label
-				>
-			</div>
-			{#if (end_date && new Date(end_date).getTime() < beginDate.getTime()) || (end_date && new Date(end_date).getTime() > lastDate.getTime() + 24 * 60 * 60 * 1000)}
-				<div
-					transition:slide
-					class="-my-1 flex text-sm text-red-800 md:absolute md:top-14 md:left-[calc(50%+1.5rem)]"
-				>
-					End date invalid
-				</div>
-			{:else if end_date && start_date && new Date(end_date).getTime() < new Date(start_date).getTime()}
-				<div
-					transition:slide
-					class="-my-1 flex text-sm text-red-800 md:absolute md:top-14 md:left-[calc(50%+1.5rem)]"
-				>
-					End date before Start date
-				</div>
-			{/if}
-		</button>
-		<!-- block keeps the zero-sized trigger from adding an empty text line below the fields -->
-		<Popover.Trigger class="block h-0 w-0"></Popover.Trigger>
+		<div bind:this={fields} class="flex w-full flex-col gap-x-6 gap-y-3 md:flex-row">
+			<DateField
+				id="start_date_input"
+				label="Start date"
+				bind:value={start_date}
+				error={startError}
+				active={popoverOpen && side === 'start'}
+				onfocus={() => (picking = 'start')}
+				onopen={openCalendar}
+			/>
+			<DateField
+				id="end_date_input"
+				label="End date"
+				bind:value={end_date}
+				error={endError}
+				active={popoverOpen && side === 'end'}
+				onfocus={() => (picking = 'each')}
+				onopen={openCalendar}
+			/>
+		</div>
 		<Popover.Content
+			bind:ref={content}
+			customAnchor={fields}
+			onOpenAutoFocus={(e) => {
+				e.preventDefault();
+				if (focusOnOpen) focusCalendar();
+			}}
 			onCloseAutoFocus={(e) => {
 				e.preventDefault();
 			}}
-			onInteractOutside={(e) => {
-				if (inputFields && inputFields.contains(e.target as HTMLInputElement)) {
-					e.preventDefault();
+			onEscapeKeydown={() => {
+				if (content?.contains(document.activeElement)) {
+					document.getElementById(`${side}_date_input`)?.focus();
 				}
 			}}
 			trapFocus={false}
-			class="border-border relative w-auto min-w-(--bits-popover-anchor-width) overflow-auto p-0 "
+			class="border-border relative max-h-(--bits-popover-content-available-height) w-auto min-w-(--bits-popover-anchor-width) overflow-auto p-0"
 			align="start"
 		>
-			<RangeCalendar bind:start_date bind:end_date {beginDate} {lastDate} bind:selectStartDate />
+			<RangeCalendar bind:start_date bind:end_date {min} {max} bind:picking />
 			<Popover.Close
 				class="ring-offset-background focus:ring-ring absolute top-3! right-3 cursor-pointer rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:pointer-events-none md:top-8"
 			>

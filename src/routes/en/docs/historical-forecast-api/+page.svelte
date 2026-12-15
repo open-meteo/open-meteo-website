@@ -6,6 +6,7 @@
 
 	import { urlHashStore } from '#lib/stores/url-hash-store.js';
 
+	import { yearRanges } from '#lib/utils/date.js';
 	import { countPressureVariables, countVariables } from '#lib/utils/meteo.js';
 	import { slide } from '#lib/utils/transitions.js';
 
@@ -166,38 +167,16 @@
 			<p>Past weather forecasts from 2022 onwards are available.</p>
 			<div class="flex flex-wrap items-center gap-2">
 				Quick:
-				<Button
-					variant="outline"
-					class="border-primary text-primary hover:bg-primary hover:!text-white dark:text-[#3888ff]"
-					onclick={() => {
-						$params.start_date = '2022-01-01';
-						$params.end_date = '2022-12-31';
-					}}>2022</Button
-				>
-				<Button
-					variant="outline"
-					class="border-primary text-primary hover:bg-primary hover:!text-white dark:text-[#3888ff]"
-					onclick={() => {
-						$params.start_date = '2023-01-01';
-						$params.end_date = '2023-12-31';
-					}}>2023</Button
-				>
-				<Button
-					variant="outline"
-					class="border-primary text-primary hover:bg-primary hover:!text-white dark:text-[#3888ff]"
-					onclick={() => {
-						$params.start_date = '2024-01-01';
-						$params.end_date = '2024-12-31';
-					}}>2024</Button
-				>
-				<Button
-					variant="outline"
-					class="border-primary text-primary hover:bg-primary hover:!text-white dark:text-[#3888ff]"
-					onclick={() => {
-						$params.start_date = '2025-01-01';
-						$params.end_date = endDateDefault;
-					}}>2025</Button
-				>
+				{#each yearRanges(2022, endDateDefault) as { year, start, end } (year)}
+					<Button
+						variant="outline"
+						class="border-primary text-primary hover:bg-primary hover:!text-white dark:text-[#3888ff]"
+						onclick={() => {
+							$params.start_date = start;
+							$params.end_date = end;
+						}}>{year}</Button
+					>
+				{/each}
 			</div>
 		</div>
 	</div>
