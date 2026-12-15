@@ -24,7 +24,7 @@ To create a production version of your app:
 npm run build
 ```
 
-You can preview the production build with `npm run preview`. The production build is automatically build using GitHub actions and automatically deployed to a CDN.
+You can preview the production build with `npm run preview`. Cloudflare builds and deploys the production version automatically, as Workers static assets configured in `wrangler.jsonc`.
 
 ## Contributing
 

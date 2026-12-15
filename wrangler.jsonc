@@ -1,0 +1,17 @@
+{
+	// Must match the Worker name in the Cloudflare dashboard
+	"name": "open-meteo-website",
+	"compatibility_date": "2026-12-07",
+	// The site is fully static: there is no Worker script, every request is
+	// answered from the asset store. Unknown paths get the prerendered 404.html
+	// with a 404 status, as on Pages.
+	"assets": {
+		"directory": "./build",
+		"not_found_handling": "404-page"
+	},
+	// Branch previews, as on Pages. Preview builds themselves are switched on in
+	// the dashboard (Settings > Build > Branch control).
+	"preview_urls": true,
+	"previews": {},
+	"send_metrics": false
+}
