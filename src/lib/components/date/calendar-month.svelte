@@ -155,7 +155,7 @@
 					<div class="grid grid-cols-4">
 						{#each yearList as year (year)}
 							<Button
-								class={viewYear === year ? 'bg-accent/75' : ''}
+								class={viewYear === year ? 'bg-accent' : ''}
 								variant="ghost"
 								disabled={year < firstMonth.getUTCFullYear()}
 								onclick={() => {
@@ -171,7 +171,7 @@
 						{#each monthList as month, i (i)}
 							{@const monthDate = new Date(Date.UTC(viewYear, i, 1))}
 							<Button
-								class={viewMonth === i ? 'bg-accent/75' : ''}
+								class={viewMonth === i ? 'bg-accent' : ''}
 								variant="ghost"
 								disabled={monthDate < firstMonth || monthDate > lastMonth}
 								onclick={() => {
@@ -193,7 +193,7 @@
 							<div
 								style:grid-column-start={i === 0 ? offset + 1 : undefined}
 								class="transition-colors duration-200
-								{start_date <= day && day <= end_date ? 'bg-primary/10 dark:bg-primary/25' : ''}
+								{start_date <= day && day <= end_date ? 'bg-accent' : ''}
 								{day === start_date ? 'rounded-s-lg' : ''} {day === end_date ? 'rounded-e-lg' : ''}"
 							>
 								<Button
