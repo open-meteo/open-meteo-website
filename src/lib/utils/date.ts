@@ -1,8 +1,5 @@
-/**
- * What the next picked day sets: the start, the end that goes with a start just
- * picked, or ('each') the side of the calendar it is picked in
- */
-export type Picking = 'start' | 'end' | 'each';
+/** Side of the range */
+export type Side = 'start' | 'end';
 
 /** UTC calendar day as `YYYY-MM-DD`; these strings sort chronologically */
 export const toISODate = (date: Date): string => date.toISOString().split('T')[0];

@@ -1,29 +1,38 @@
 <script lang="ts">
 	import CalendarMonth from './calendar-month.svelte';
 
-	import type { Picking } from '#lib/utils/date.js';
+	import type { Side } from '#lib/utils/date.js';
 
 	interface Props {
 		start_date?: string;
 		end_date?: string;
+		/** Months the calendars open on */
+		startMonth: Date;
+		endMonth: Date;
 		/** First and last selectable day */
 		min: string;
 		max: string;
-		picking?: Picking;
+		/** Date the next picked day sets */
+		picking?: Side;
+		/** The only calendar shown on small screens */
+		side: Side;
 	}
 
 	let {
 		start_date = $bindable(''),
 		end_date = $bindable(''),
+		startMonth,
+		endMonth,
 		min,
 		max,
-		picking = $bindable('start')
+		picking = $bindable('start'),
+		side
 	}: Props = $props();
 
-	// Picking the start continues with the end, in either calendar. After that
-	// each calendar adjusts its own side. The range always stays in order.
-	const pick = (date: string, side: 'start' | 'end') => {
-		if (picking === 'start' || (picking === 'each' && side === 'start')) {
+	// Both calendars pick the start first and then the end, so a range can be
+	// selected within one or across both. The range always stays in order.
+	const onpick = (date: string) => {
+		if (picking === 'start') {
 			start_date = date;
 			if (end_date < date) end_date = date;
 			picking = 'end';
@@ -34,33 +43,31 @@
 			} else {
 				end_date = date;
 			}
-			picking = 'each';
+			picking = 'start';
 		}
 	};
 </script>
 
-<!-- small screens only show the calendar of the side being picked -->
 <div class="flex w-full justify-between gap-3 p-3">
 	<CalendarMonth
 		side="start"
-		class={picking === 'start' ? '' : 'max-md:hidden'}
+		class={side === 'start' ? '' : 'max-md:hidden'}
+		month={startMonth}
 		{start_date}
 		{end_date}
 		{min}
 		{max}
-		onpick={(date) => pick(date, 'start')}
+		{onpick}
 	/>
 	<div class="border-border border-r max-md:hidden"></div>
 	<CalendarMonth
 		side="end"
-		class={picking === 'start' ? 'max-md:hidden' : ''}
+		class={side === 'end' ? '' : 'max-md:hidden'}
+		month={endMonth}
 		{start_date}
 		{end_date}
 		{min}
 		{max}
-		onpick={(date) => pick(date, 'end')}
-		onbrowse={() => {
-			if (picking === 'start') picking = 'each';
-		}}
+		{onpick}
 	/>
 </div>

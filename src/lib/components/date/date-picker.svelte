@@ -3,7 +3,13 @@
 
 	import { browser } from '$app/env';
 
-	import { type Picking, daysFromToday, parseDateInput, toISODate } from '#lib/utils/date.js';
+	import {
+		type Side,
+		daysFromToday,
+		monthStart,
+		parseDateInput,
+		toISODate
+	} from '#lib/utils/date.js';
 	import { todayUTC } from '#lib/utils/index.js';
 
 	import * as Popover from '#lib/components/ui/popover/index.js';
@@ -59,7 +65,14 @@
 	let fields: HTMLElement | null = $state(null);
 	let content: HTMLElement | null = $state(null);
 	let popoverOpen = $state(false);
-	let picking: Picking = $state('start');
+	// Field that was clicked last, and the date the next picked day sets
+	let side: Side = $state('start');
+	let picking: Side = $state('start');
+
+	// The calendars follow dates that are typed, not the ones picked in them
+	const monthOf = (date?: string) => monthStart(new Date(parseDateInput(date) ?? max));
+	let startMonth = $state(new Date());
+	let endMonth = $state(new Date());
 
 	onMount(() => {
 		if (browser) {
@@ -82,7 +95,10 @@
 		}
 	});
 
-	const side = $derived(picking === 'start' ? 'start' : 'end');
+	const selectField = (field: Side) => {
+		side = field;
+		picking = field;
+	};
 
 	// The fields keep the focus while the calendar is open, so dates can be typed.
 	// Arrow down moves it into the calendar, escape moves it back.
@@ -99,6 +115,8 @@
 			if (moveFocus) focusCalendar();
 			return;
 		}
+		startMonth = monthOf(start_date);
+		endMonth = monthOf(end_date);
 		focusOnOpen = moveFocus;
 		popoverOpen = true;
 	};
@@ -110,19 +128,33 @@
 			<DateField
 				id="start_date_input"
 				label="Start date"
-				bind:value={start_date}
+				bind:value={
+					() => start_date,
+					(date) => {
+						if (date === start_date) return;
+						start_date = date;
+						startMonth = monthOf(date);
+					}
+				}
 				error={startError}
-				active={popoverOpen && side === 'start'}
-				onfocus={() => (picking = 'start')}
+				active={popoverOpen && picking === 'start'}
+				onfocus={() => selectField('start')}
 				onopen={openCalendar}
 			/>
 			<DateField
 				id="end_date_input"
 				label="End date"
-				bind:value={end_date}
+				bind:value={
+					() => end_date,
+					(date) => {
+						if (date === end_date) return;
+						end_date = date;
+						endMonth = monthOf(date);
+					}
+				}
 				error={endError}
-				active={popoverOpen && side === 'end'}
-				onfocus={() => (picking = 'each')}
+				active={popoverOpen && picking === 'end'}
+				onfocus={() => selectField('end')}
 				onopen={openCalendar}
 			/>
 		</div>
@@ -145,7 +177,16 @@
 			class="border-border relative max-h-(--bits-popover-content-available-height) w-auto min-w-(--bits-popover-anchor-width) overflow-auto p-0"
 			align="start"
 		>
-			<RangeCalendar bind:start_date bind:end_date {min} {max} bind:picking />
+			<RangeCalendar
+				bind:start_date
+				bind:end_date
+				{startMonth}
+				{endMonth}
+				{min}
+				{max}
+				bind:picking
+				{side}
+			/>
 			<Popover.Close
 				class="ring-offset-background focus:ring-ring absolute top-3! right-3 cursor-pointer rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:pointer-events-none md:top-8"
 			>

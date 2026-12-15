@@ -1,34 +1,26 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 
-	import { monthStart, parseDateInput, toISODate } from '#lib/utils/date.js';
+	import { type Side, monthStart, toISODate } from '#lib/utils/date.js';
 	import { fly, scale } from '#lib/utils/transitions.js';
 
 	import { Button } from '#lib/components/ui/button/index.js';
 
 	interface Props {
 		/** Side of the range this calendar shows */
-		side: 'start' | 'end';
+		side: Side;
+		/** Month to show, until another one is browsed to */
+		month: Date;
 		start_date: string;
 		end_date: string;
 		/** First and last selectable day */
 		min: string;
 		max: string;
 		onpick: (date: string) => void;
-		onbrowse?: () => void;
 		class?: string;
 	}
 
-	let {
-		side,
-		start_date,
-		end_date,
-		min,
-		max,
-		onpick,
-		onbrowse,
-		class: className
-	}: Props = $props();
+	let { side, month, start_date, end_date, min, max, onpick, class: className }: Props = $props();
 
 	const weekdays = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 	const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' });
@@ -40,9 +32,9 @@
 	const firstMonth = $derived(monthStart(new Date(min)));
 	const lastMonth = $derived(monthStart(new Date(max)));
 
-	// Month on display: browsing moves it without touching the selected dates,
-	// a newly selected date moves it back to its own month
-	let view = $derived(monthStart(new Date(parseDateInput(selected) ?? max)));
+	// Month on display: browsing moves it without touching the selected dates, and
+	// selecting a date does not move it
+	let view = $derived(month);
 	let mode: 'days' | 'months' | 'years' = $state('days');
 
 	const viewYear = $derived(view.getUTCFullYear());
@@ -60,11 +52,6 @@
 	const canGoForward = $derived(
 		mode === 'days' ? view < lastMonth : viewYear < lastMonth.getUTCFullYear()
 	);
-
-	const browse = (months: number) => {
-		setView(monthStart(view, months));
-		onbrowse?.();
-	};
 
 	const days = $derived(
 		[...Array(monthStart(view, 1).getTime() / 864e5 - view.getTime() / 864e5).keys()].map((d) =>
@@ -108,7 +95,7 @@
 			class="px-3"
 			aria-label={mode === 'days' ? 'Previous month' : 'Previous year'}
 			disabled={!canGoBack}
-			onclick={() => browse(-step)}
+			onclick={() => setView(monthStart(view, -step))}
 		>
 			<svg
 				class="lucide lucide-chevron-left"
@@ -143,7 +130,7 @@
 			class="mr-8 px-3 {side === 'start' ? 'md:mr-0' : ''}"
 			aria-label={mode === 'days' ? 'Next month' : 'Next year'}
 			disabled={!canGoForward}
-			onclick={() => browse(step)}
+			onclick={() => setView(monthStart(view, step))}
 		>
 			<svg
 				class="lucide lucide-chevron-right"
@@ -190,7 +177,6 @@
 								onclick={() => {
 									setView(monthDate);
 									mode = 'days';
-									onbrowse?.();
 								}}>{month}</Button
 							>
 						{/each}
