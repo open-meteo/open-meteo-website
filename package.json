@@ -56,7 +56,6 @@
 		"prettier": "^3.10.2",
 		"prettier-plugin-svelte": "^3.5.2",
 		"prettier-plugin-tailwindcss": "^0.8.1",
-		"rollup-plugin-visualizer": "^7.3.0",
 		"shadcn-svelte": "^1.8.2",
 		"shiki": "^4.6.1",
 		"simple-icons": "^16.40.0",

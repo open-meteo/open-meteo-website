@@ -11,8 +11,6 @@ node_modules
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 yarn.lock
-build-stats.html
-build-stats.json
 
 # Large static assets live in R2, not git — fetch with `npm run assets:pull`
 # (see scripts/assets.config.json)

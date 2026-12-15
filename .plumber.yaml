@@ -15,6 +15,5 @@ github:
         - getplumber/*
         - amannn/action-semantic-pull-request
         - codecov/codecov-action
-        - vincentvdwal/rollup-size-compare-action
       includePlumberDefaults: false
       minimumStars: 0
