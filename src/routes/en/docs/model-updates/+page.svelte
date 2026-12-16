@@ -109,6 +109,27 @@
 	const getData = (apiKeyPreferences: APIKeyPreferences): Section[] => {
 		let forecastModels = [
 			{
+				provider: 'ARSO',
+				url: '/en/docs/arso-api',
+				models: [
+					{
+						name: 'ARSO INCA Slovenia 1km',
+						area: ['si'],
+						meta: fetchMeta('arso_inca_slovenia_1km', 'forecast', apiKeyPreferences)
+					},
+					{
+						name: 'ARSO INCA Slovenia 1km 30min',
+						area: ['si'],
+						meta: fetchMeta('arso_inca_slovenia_1km_30min', 'forecast', apiKeyPreferences)
+					},
+					{
+						name: 'ARSO Aladin Slovenia 4km',
+						area: ['si'],
+						meta: fetchMeta('arso_aladin_slovenia_4km', 'forecast', apiKeyPreferences)
+					}
+				]
+			},
+			{
 				provider: 'CMA',
 				url: '/en/docs/cma-api',
 				models: [

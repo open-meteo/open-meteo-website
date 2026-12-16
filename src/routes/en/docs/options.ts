@@ -485,6 +485,13 @@ export const models: { value: string; label: string; caption?: string }[][] = [
 		{ value: 'chmi_aladin_seamless', label: 'CHMI Aladin Seamless' },
 		{ value: 'chmi_aladin_central_europe_2km', label: 'CHMI Aladin Central Europe 2km' },
 		{ value: 'chmi_aladin_cz_1km', label: 'CHMI Aladin CZ 1km' }
+	],
+	[
+		{ value: 'arso_seamless', label: 'ARSO Seamless' },
+		{ value: 'arso_inca_slovenia_1km', label: 'ARSO INCA Slovenia 1km' },
+		{ value: 'arso_inca_slovenia_1km_30min', label: 'ARSO INCA Slovenia 1km 30min' },
+		{ value: 'arso_aladin_seamless', label: 'ARSO Aladin Seamless' },
+		{ value: 'arso_aladin_slovenia_4km', label: 'ARSO Aladin Slovenia 4km' }
 	]
 ];
 
