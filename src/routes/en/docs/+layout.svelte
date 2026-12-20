@@ -62,7 +62,9 @@
 		{ title: 'Geocoding', url: '/en/docs/geocoding-api' },
 		{ title: 'Elevation', url: '/en/docs/elevation-api' },
 		{ title: 'Flood', url: '/en/docs/flood-api' },
-		{ title: 'Model Updates', url: '/en/docs/model-updates', mobileOnly: true }
+		{ title: 'Model Updates', url: '/en/docs/model-updates', mobileOnly: true },
+		{ title: 'Licence', url: '/en/licence' },
+		{ title: 'Terms of Use', url: '/en/terms' }
 	];
 
 	interface Path {

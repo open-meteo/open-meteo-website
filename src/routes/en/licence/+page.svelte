@@ -20,6 +20,11 @@
 <div class="container my-6 grid grid-cols-1 gap-6 md:my-12 md:grid-cols-2 md:gap-12">
 	<div>
 		<h2 class="mb-3 text-3xl font-light md:text-5xl lg:mb-5">Data Sources</h2>
+		<p class="mb-3">
+			See the <a class="text-link underline" href="/en/docs">API documentation</a> for endpoint
+			details and the <a class="text-link underline" href="/en/terms">Terms of Use</a> for the hosted
+			service.
+		</p>
 		<p>Open-Meteo utilises open-data from various national weather services including:</p>
 		<ul class="[&_a]:text-link ml-6 list-disc [&_a]:underline [&_li]:py-1">
 			<li>

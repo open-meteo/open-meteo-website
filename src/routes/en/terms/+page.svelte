@@ -17,6 +17,10 @@
 				Terms of Use
 			</h2>
 		</a>
+		<p class="mb-3">
+			See the <a class="text-link underline" href="/en/docs">API documentation</a> for request parameters
+			and examples.
+		</p>
 		<p>
 			Open-Meteo assumes no responsibility for any inaccuracies or omissions in the data, their
 			availability, or any losses or damages resulting from their usage. The accuracy and
