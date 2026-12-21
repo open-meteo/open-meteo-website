@@ -105,7 +105,8 @@ export const additionalVariables = [
 	],
 	[
 		{ value: 'sunshine_duration', label: 'Sunshine Duration' },
-		{ value: 'snowfall_water_equivalent', label: 'Snowfall Water Equivalent' }
+		{ value: 'snowfall_water_equivalent', label: 'Snowfall Water Equivalent' },
+		{ value: 'precipitation_type', label: 'Precipitation Type' }
 	]
 ];
 
