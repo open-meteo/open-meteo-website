@@ -107,16 +107,16 @@
 
 		if (
 			countPressureVariables(heightVariables, heights, $params.hourly).active &&
-			!accordionValues.includes('height-variables')
+			!accordionValues.includes('height-levels')
 		) {
-			accordionValues.push('height-variables');
+			accordionValues.push('height-levels');
 		}
 
 		if (
 			countPressureVariables(pressureVariables, levels, $params.hourly).active &&
-			!accordionValues.includes('pressure-variables')
+			!accordionValues.includes('pressure-levels')
 		) {
-			accordionValues.push('pressure-variables');
+			accordionValues.push('pressure-levels');
 		}
 
 		if (countVariables(models, $params.models).active && !accordionValues.includes('models')) {
