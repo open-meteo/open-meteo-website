@@ -374,8 +374,24 @@
 		results = preview();
 	};
 
+	// The preview sits below the whole form, so its request waits until the
+	// visitor is about a screen away from it.
+	let heading: HTMLElement | undefined = $state();
 	onMount(() => {
-		reload();
+		if (!heading || !('IntersectionObserver' in window)) {
+			reload();
+			return;
+		}
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((entry) => entry.isIntersecting)) return;
+				observer.disconnect();
+				reload();
+			},
+			{ rootMargin: '800px 0px' }
+		);
+		observer.observe(heading);
+		return () => observer.disconnect();
 	});
 
 	const numberOfLocations = $derived.by(() => {
@@ -455,7 +471,7 @@
 </script>
 
 <a href="#api_response">
-	<h2 id="api_response" class="text-2xl md:text-3xl">API Response</h2>
+	<h2 id="api_response" class="text-2xl md:text-3xl" bind:this={heading}>API Response</h2>
 </a>
 <div class="mt-2 -mr-6 flex items-center gap-2 overflow-auto md:mt-4 md:mr-0">
 	<div class="text-muted-foreground">Preview:</div>
