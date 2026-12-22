@@ -297,7 +297,10 @@
 	let error = $state('');
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	let results: Promise<any[] | null> = $state(new Promise((resolve) => resolve(null)));
+	// the request in flight, so that a newer one or a change of parameters can cancel it
+	let controller: AbortController | undefined;
 	const reset = () => {
+		controller?.abort();
 		error = '';
 		results = new Promise((resolve) => resolve(null));
 	};
@@ -336,10 +339,13 @@
 
 		const url = `${server}?${new URLSearchParams(urlParams)}`.replaceAll('%2C', ',');
 
+		controller?.abort();
+		const { signal } = (controller = new AbortController());
+
 		try {
 			const t0 = performance.now();
 
-			const result = await fetch(url);
+			const result = await fetch(url, { signal });
 			const json = await result.json();
 
 			if (!result.ok) {
@@ -352,7 +358,8 @@
 				return [jsonToChart(json, tEnd, resolvedType)];
 			}
 		} catch (err) {
-			if (err instanceof Error) error = err.message;
+			// a cancelled request has nothing to say about the current parameters
+			if (!signal.aborted && err instanceof Error) error = err.message;
 			return null;
 		}
 	};
