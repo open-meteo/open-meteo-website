@@ -297,6 +297,9 @@
 	let error = $state('');
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	let results: Promise<any[] | null> = $state(new Promise((resolve) => resolve(null)));
+	const MAX_CHARTS = 10;
+	/// Number of locations in the last response
+	let locationCount = $state(0);
 	// the request in flight, so that a newer one or a change of parameters can cancel it
 	let controller: AbortController | undefined;
 	const reset = () => {
@@ -353,8 +356,11 @@
 			}
 			let tEnd = performance.now() - t0;
 			if (Array.isArray(json)) {
-				return json.map((x) => jsonToChart(x, tEnd, resolvedType));
+				// a bounding box returns up to 1000 locations, of which the first few are drawn
+				locationCount = json.length;
+				return json.slice(0, MAX_CHARTS).map((x) => jsonToChart(x, tEnd, resolvedType));
 			} else {
+				locationCount = 1;
 				return [jsonToChart(json, tEnd, resolvedType)];
 			}
 		} catch (err) {
@@ -622,7 +628,7 @@
 						</div>
 					{:then results}
 						{#if results}
-							{#if results.length > 10}
+							{#if locationCount > MAX_CHARTS}
 								<Alert.Root variant="info" class="mt-2 md:mt-4">
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
@@ -640,11 +646,11 @@
 										/></svg
 									>
 									<Alert.Description>
-										Only first 10/{results.length} locations are shown
+										Only first {MAX_CHARTS}/{locationCount} locations are shown
 									</Alert.Description>
 								</Alert.Root>
 							{/if}
-							{#each results.slice(0, 10) as chart, i (i)}
+							{#each results as chart, i (i)}
 								<div transition:fade={{ duration: 300 }} class="w-full">
 									<HighchartContainer
 										options={chart}
