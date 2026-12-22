@@ -12,6 +12,8 @@ import {
 	br,
 	cmt,
 	empty,
+	escapeHtml,
+	escapeParams,
 	fg,
 	fgi,
 	fn,
@@ -42,6 +44,9 @@ export const typescriptCodeExample = (
 	server: string,
 	sdk_type: string
 ) => {
+	params = escapeParams(params);
+	server = escapeHtml(server);
+
 	const indent = multipleLocationsOrModels;
 	const tab = indent ? '\t' : '';
 

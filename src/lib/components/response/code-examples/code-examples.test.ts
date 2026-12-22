@@ -195,3 +195,32 @@ describe('swift example', () => {
 		expect(single).not.toContain('current.variables');
 	});
 });
+
+describe('untrusted parameters', () => {
+	// parameter names and values come from the page URL
+	const markup = '<img src=x onerror=alert(1)>';
+	const params = {
+		latitude: [52.52],
+		longitude: [13.41],
+		hourly: ['temperature_2m', markup],
+		current: 'temperature_2m',
+		timezone: markup,
+		[markup]: 'x'
+	} as unknown as Parameters;
+	const url = `https://api.open-meteo.com/v1/forecast?latitude=52.52&current=temperature_2m`;
+
+	it.each([
+		['python', () => pythonCodeExample(params, false, 1, 0, SERVER, 'forecast_api', 3600)],
+		['typescript', () => typescriptCodeExample(params, false, 1, 0, SERVER, 'forecast_api')],
+		['swift', () => swiftCodeExample(params, false, 1, 0, url)]
+	])('escapes markup in the %s example', (_, generate) => {
+		const html = generate();
+		expect(html).not.toContain('<img');
+		expect(plainText(html)).toContain(markup);
+	});
+
+	it('keeps the swift URL intact where a parameter name starts like an HTML entity', () => {
+		const html = swiftCodeExample(params, false, 1, 0, url);
+		expect(html).toContain('&amp;current=temperature_2m&amp;format=flatbuffers');
+	});
+});
