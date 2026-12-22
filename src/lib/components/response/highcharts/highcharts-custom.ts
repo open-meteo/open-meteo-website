@@ -23,6 +23,9 @@ import DataLabel from 'highcharts/es-modules/Core/Series/DataLabel.js';
 import Responsive from 'highcharts/es-modules/Core/Responsive.js';
 import Time from 'highcharts/es-modules/Core/Time.js';
 
+// the stylesheet travels with the chart code, which loads when a chart is drawn
+import './highcharts.css';
+
 const G: Record<string, unknown> = Highcharts;
 
 // Classes
