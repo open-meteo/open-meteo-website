@@ -1318,7 +1318,7 @@
 		class="border-border rounded-lg border"
 		bind:value={bestMatchAccordion}
 	>
-		<AccordionItem id="best_match" title="Best Match Model Selection" anchor="#best_match">
+		<AccordionItem id="best_match" title="Best Match Model Selection" anchor="#best_match" eager>
 			<p>
 				The default model selection <mark>best_match</mark> automatically combines the most suitable weather
 				models for the requested coordinates. Every forecast is built on a global backbone of DWD ICON,
