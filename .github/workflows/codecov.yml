@@ -16,9 +16,7 @@ jobs:
           node-version: 24
           cache: 'npm'
       - name: Install dependencies
-        run: npm install
-      - name: Pull static assets
-        run: npm run assets:pull
+        run: npm ci
       - name: Run tests and collect coverage
         run: npm run coverage
       - name: Upload coverage to Codecov
