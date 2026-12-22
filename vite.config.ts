@@ -1,4 +1,3 @@
-import svg from '@poppanator/sveltekit-svg';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
@@ -60,7 +59,6 @@ export default defineConfig({
 				pollInterval: 2 * 60 * 1000 /* 2 mins */
 			},
 			output: { bundleStrategy: 'split' }
-		}),
-		svg()
+		})
 	]
 });
