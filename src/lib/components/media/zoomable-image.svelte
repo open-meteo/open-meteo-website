@@ -206,7 +206,7 @@
 						{srcset}
 						sizes={zoomedSizes(dialogSizes, zoomScale)}
 						{alt}
-						loading="eager"
+						loading="lazy"
 						decoding="async"
 						draggable="false"
 						class={cn(
@@ -219,7 +219,7 @@
 						srcset={darkSrcset}
 						sizes={zoomedSizes(dialogSizes, zoomScale)}
 						{alt}
-						loading="eager"
+						loading="lazy"
 						decoding="async"
 						draggable="false"
 						class={cn(
