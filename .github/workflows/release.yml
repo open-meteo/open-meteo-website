@@ -1,4 +1,4 @@
-name: Build and Deploy
+name: Release
 
 on:
   workflow_dispatch:
@@ -29,10 +29,6 @@ jobs:
       - run: npm ci
       - name: Verify the integrity of provenance attestations and registry signatures for installed dependencies
         run: npm audit signatures
-      - name: Pull static assets
-        run: npm run assets:pull
-      - run: npm run build
-      #- run: npm run rename_index_files
       - name: Install semantic-release
         # Both majors pinned together: the notes generator of semantic-release 25
         # renders the conventionalcommits preset up to major 9 only. semantic-release
