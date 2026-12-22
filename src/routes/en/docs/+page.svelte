@@ -108,7 +108,6 @@
 	};
 	onMount(() => {
 		openBestMatchFromHash(true);
-		window.addEventListener('hashchange', () => openBestMatchFromHash(false));
 
 		if (
 			$params.hourly &&
@@ -167,6 +166,8 @@
 	let lastDate = new SvelteDate();
 	lastDate.setDate(lastDate.getDate() + 16);
 </script>
+
+<svelte:window onhashchange={() => openBestMatchFromHash(false)} />
 
 <svelte:head>
 	<title>🌦️ Docs | Open-Meteo.com</title>
