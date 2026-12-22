@@ -2,7 +2,23 @@ import { camelCase, titleCase } from '#lib/utils/index.js';
 
 import { INT_64_VARIABLES, NULLABLE_INT_64_VARIABLES, SECTIONS } from '#lib/constants.js';
 
-import { acc, cmt, empty, fg, fn, kw, kwspi, line, num, p, pm, str, vr } from './highlight-helpers';
+import {
+	acc,
+	cmt,
+	empty,
+	escapeHtml,
+	escapeParams,
+	fg,
+	fn,
+	kw,
+	kwspi,
+	line,
+	num,
+	p,
+	pm,
+	str,
+	vr
+} from './highlight-helpers';
 
 import type { Parameters } from '#lib/docs.js';
 
@@ -13,6 +29,8 @@ export const swiftCodeExample = (
 	numberOfModels: number,
 	previewUrl: string
 ) => {
+	params = escapeParams(params);
+
 	const indent = multipleLocationsOrModels;
 	const presentSections = SECTIONS.filter((section) => params[section]);
 
@@ -92,7 +110,7 @@ ${line(accessor + vr(valueAccessor) + comma, indent)}`;
 		`\n${line(kwspi('import') + num(' OpenMeteoSdk'))}
 ${empty()}
 ${line(cmt("/// Make sure the URL contains '&amp;format=flatbuffers'"))}
-${line(kw('let') + fg(' url ') + pm('=') + fn(' URL') + p('(') + fn('string') + pm(':') + str(` "${previewUrl + '&format=flatbuffers'}"`) + p(')') + pm('!'))}
+${line(kw('let') + fg(' url ') + pm('=') + fn(' URL') + p('(') + fn('string') + pm(':') + str(` "${escapeHtml(previewUrl + '&format=flatbuffers')}"`) + p(')') + pm('!'))}
 ${line(kw('let') + fg(' responses ') + pm('=') + kwspi(' try') + kwspi(' await') + fg(` WeatherApiResponse${pm('.')}`) + fn('fetch') + p('(') + fn('url') + pm(':') + fn(' url') + p(')'))}
 ${empty()}`;
 

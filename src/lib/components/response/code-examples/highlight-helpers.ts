@@ -1,6 +1,34 @@
 // Short helper functions for generating syntax-highlighted HTML spans.
 // Each function wraps text in a <span> with the corresponding CSS variable color.
 
+const HTML_ENTITIES: Record<string, string> = {
+	'&': '&amp;',
+	'<': '&lt;',
+	'>': '&gt;',
+	'"': '&quot;',
+	"'": '&#39;'
+};
+
+/** Escapes text that goes into the generated HTML */
+export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => HTML_ENTITIES[c]);
+
+const escapeValue = (value: unknown): unknown =>
+	typeof value === 'string'
+		? escapeHtml(value)
+		: Array.isArray(value)
+			? value.map(escapeValue)
+			: value;
+
+/**
+ * A copy of the parameters with every name and string value escaped. They come
+ * from the page URL, which anyone can craft, and the examples are rendered as
+ * HTML.
+ */
+export const escapeParams = <T extends object>(params: T): T =>
+	Object.fromEntries(
+		Object.entries(params).map(([key, value]) => [escapeHtml(key), escapeValue(value)])
+	) as T;
+
 // Keywords
 export const kw = (t: string) =>
 	`<span style="color:var(--code-preview-token-keyword)">${t}</span>`;

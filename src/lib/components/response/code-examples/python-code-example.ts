@@ -13,6 +13,8 @@ import {
 	br,
 	cmt,
 	empty,
+	escapeHtml,
+	escapeParams,
 	fg,
 	fgi,
 	fn,
@@ -42,6 +44,9 @@ export const pythonCodeExample = (
 	sdk_type: string,
 	sdk_cache: number
 ) => {
+	params = escapeParams(params);
+	server = escapeHtml(server);
+
 	const indent = multipleLocationsOrModels;
 	const timezone = params.timezone && params.timezone !== 'GMT';
 
