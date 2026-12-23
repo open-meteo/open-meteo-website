@@ -8,8 +8,6 @@
 
 	import { animationsDisabled } from '#lib/stores/settings.js';
 
-	import './highcharts.css';
-
 	interface Props {
 		useStockChart?: boolean;
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any

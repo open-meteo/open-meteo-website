@@ -192,7 +192,7 @@
 						srcset={activeImage.srcset}
 						sizes={zoomedSizes(activeImage.dialogSizes, zoomScale)}
 						alt={activeImage.alt}
-						loading="eager"
+						loading="lazy"
 						decoding="async"
 						draggable="false"
 						class={cn(
@@ -205,7 +205,7 @@
 						srcset={activeImage.darkSrcset}
 						sizes={zoomedSizes(activeImage.dialogSizes, zoomScale)}
 						alt={activeImage.alt}
-						loading="eager"
+						loading="lazy"
 						decoding="async"
 						draggable="false"
 						class={cn(
