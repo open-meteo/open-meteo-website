@@ -117,9 +117,9 @@
 		if (
 			$params.hourly &&
 			countPressureVariables(pressureVariables, levels, $params.hourly).active &&
-			!accordionValues.includes('pressure-variables')
+			!accordionValues.includes('pressure-levels')
 		) {
-			accordionValues.push('pressure-variables');
+			accordionValues.push('pressure-levels');
 		}
 
 		if (

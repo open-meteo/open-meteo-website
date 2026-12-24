@@ -88,6 +88,15 @@
 	lastDate.setDate(lastDate.getDate() + 274);
 
 	let accordionValues: string[] = $state([]);
+
+	// these sections offer each variable as a mean and as an anomaly
+	const withAggregations = (groups: { value: string; label: string }[][]) =>
+		groups.map((group) =>
+			group.flatMap(({ value, label }) => [
+				{ value: `${value}_mean`, label },
+				{ value: `${value}_anomaly`, label }
+			])
+		);
 </script>
 
 <svelte:head>
@@ -413,7 +422,7 @@
 			<AccordionItem
 				id="additionalWeekly-variables"
 				title="Additional Weekly Variables"
-				count={countVariables(additionalWeekly, $params.weekly)}
+				count={countVariables(withAggregations(additionalWeekly), $params.weekly)}
 			>
 				<div class="grid xl:grid-cols-2">
 					{#each additionalWeekly as group, i (i)}
@@ -620,7 +629,7 @@
 			<AccordionItem
 				id="additionalMonthly-variables"
 				title="Additional Monthly Variables"
-				count={countVariables(additionalMonthly, $params.weekly)}
+				count={countVariables(withAggregations(additionalMonthly), $params.monthly)}
 			>
 				<div class="grid md:grid-cols-2">
 					{#each additionalMonthly as group, i (i)}

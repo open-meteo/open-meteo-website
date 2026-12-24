@@ -108,7 +108,6 @@
 	};
 	onMount(() => {
 		openBestMatchFromHash(true);
-		window.addEventListener('hashchange', () => openBestMatchFromHash(false));
 
 		if (
 			$params.hourly &&
@@ -135,9 +134,9 @@
 		if (
 			$params.hourly &&
 			countPressureVariables(pressureVariables, levels, $params.hourly).active &&
-			!accordionValues.includes('pressure-variables')
+			!accordionValues.includes('pressure-levels')
 		) {
-			accordionValues.push('pressure-variables');
+			accordionValues.push('pressure-levels');
 		}
 
 		if (
@@ -167,6 +166,8 @@
 	let lastDate = new SvelteDate();
 	lastDate.setDate(lastDate.getDate() + 16);
 </script>
+
+<svelte:window onhashchange={() => openBestMatchFromHash(false)} />
 
 <svelte:head>
 	<title>🌦️ Docs | Open-Meteo.com</title>
@@ -1318,7 +1319,7 @@
 		class="border-border rounded-lg border"
 		bind:value={bestMatchAccordion}
 	>
-		<AccordionItem id="best_match" title="Best Match Model Selection" anchor="#best_match">
+		<AccordionItem id="best_match" title="Best Match Model Selection" anchor="#best_match" eager>
 			<p>
 				The default model selection <mark>best_match</mark> automatically combines the most suitable weather
 				models for the requested coordinates. Every forecast is built on a global backbone of DWD ICON,

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Accordion as AccordionPrimitive } from 'bits-ui';
+
 	import { fade } from '#lib/utils/transitions.js';
 
 	import * as Accordion from '#lib/components/ui/accordion/index.js';
@@ -9,6 +11,8 @@
 		count?: { active: number; total: number };
 		last?: boolean;
 		anchor?: string;
+		/** Keep the content in the page while closed, for text search engines should find */
+		eager?: boolean;
 
 		children?: import('svelte').Snippet;
 	}
@@ -19,8 +23,15 @@
 		count = { active: 0, total: 0 },
 		last = false,
 		anchor,
+		eager = false,
 		children
 	}: Props = $props();
+
+	// A closed section stays out of the page: the forms in them are most of a docs
+	// page's HTML and of the work to make it interactive. Once opened it stays, so
+	// that closing can animate. Not state on purpose, it only changes with `open`.
+	let rendered = false;
+	const show = (open: boolean) => (rendered ||= open || eager);
 </script>
 
 <Accordion.Item class="accordion-item border-border {last ? 'border-none' : ''}" value={id}>
@@ -58,7 +69,18 @@
 			{/if}
 		</div>
 	</Accordion.Trigger>
-	<Accordion.Content class="p-4 xl:p-6">
-		{@render children?.()}
-	</Accordion.Content>
+	<!-- the same markup as Accordion.Content, which does not tell whether it is open -->
+	<AccordionPrimitive.Content>
+		{#snippet child({ props, open })}
+			<div
+				{...props}
+				data-slot="accordion-content"
+				class="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden"
+			>
+				<div class="p-4 xl:p-6">
+					{#if show(open)}{@render children?.()}{/if}
+				</div>
+			</div>
+		{/snippet}
+	</AccordionPrimitive.Content>
 </Accordion.Item>
