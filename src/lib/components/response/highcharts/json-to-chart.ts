@@ -165,10 +165,12 @@ export function jsonToChart(data: any, downloadTime: number, type: string = 'for
 		const sampleEvery = Math.max(1, Math.round(3600 / interval));
 		const rises: number[] = data.daily?.sunrise ?? [];
 		const sets: number[] = data.daily?.sunset ?? [];
+		// hours and days both ascend, so the day to compare with only moves forward
+		let day = 0;
 		for (let i = 0; i < codes.length; i += sampleEvery) {
 			const t = times[i];
-			const daytime =
-				rises.length === 0 || rises.some((r: number, d: number) => t >= r && t <= sets[d]);
+			while (day < sets.length - 1 && t > sets[day]) day++;
+			const daytime = rises.length === 0 || (t >= rises[day] && t <= sets[day]);
 			weatherIconPoints.push({
 				x: (t + data.utc_offset_seconds) * 1000,
 				icon: getWeatherIconName(codes[i], daytime)

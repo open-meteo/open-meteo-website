@@ -297,7 +297,13 @@
 	let error = $state('');
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	let results: Promise<any[] | null> = $state(new Promise((resolve) => resolve(null)));
+	const MAX_CHARTS = 10;
+	/// Number of locations in the last response
+	let locationCount = $state(0);
+	// the request in flight, so that a newer one or a change of parameters can cancel it
+	let controller: AbortController | undefined;
 	const reset = () => {
+		controller?.abort();
 		error = '';
 		results = new Promise((resolve) => resolve(null));
 	};
@@ -336,10 +342,13 @@
 
 		const url = `${server}?${new URLSearchParams(urlParams)}`.replaceAll('%2C', ',');
 
+		controller?.abort();
+		const { signal } = (controller = new AbortController());
+
 		try {
 			const t0 = performance.now();
 
-			const result = await fetch(url);
+			const result = await fetch(url, { signal });
 			const json = await result.json();
 
 			if (!result.ok) {
@@ -347,12 +356,16 @@
 			}
 			let tEnd = performance.now() - t0;
 			if (Array.isArray(json)) {
-				return json.map((x) => jsonToChart(x, tEnd, resolvedType));
+				// a bounding box returns up to 1000 locations, of which the first few are drawn
+				locationCount = json.length;
+				return json.slice(0, MAX_CHARTS).map((x) => jsonToChart(x, tEnd, resolvedType));
 			} else {
+				locationCount = 1;
 				return [jsonToChart(json, tEnd, resolvedType)];
 			}
 		} catch (err) {
-			if (err instanceof Error) error = err.message;
+			// a cancelled request has nothing to say about the current parameters
+			if (!signal.aborted && err instanceof Error) error = err.message;
 			return null;
 		}
 	};
@@ -361,8 +374,24 @@
 		results = preview();
 	};
 
+	// The preview sits below the whole form, so its request waits until the
+	// visitor is about a screen away from it.
+	let heading: HTMLElement | undefined = $state();
 	onMount(() => {
-		reload();
+		if (!heading || !('IntersectionObserver' in window)) {
+			reload();
+			return;
+		}
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((entry) => entry.isIntersecting)) return;
+				observer.disconnect();
+				reload();
+			},
+			{ rootMargin: '800px 0px' }
+		);
+		observer.observe(heading);
+		return () => observer.disconnect();
 	});
 
 	const numberOfLocations = $derived.by(() => {
@@ -442,7 +471,7 @@
 </script>
 
 <a href="#api_response">
-	<h2 id="api_response" class="text-2xl md:text-3xl">API Response</h2>
+	<h2 id="api_response" class="text-2xl md:text-3xl" bind:this={heading}>API Response</h2>
 </a>
 <div class="mt-2 -mr-6 flex items-center gap-2 overflow-auto md:mt-4 md:mr-0">
 	<div class="text-muted-foreground">Preview:</div>
@@ -615,7 +644,7 @@
 						</div>
 					{:then results}
 						{#if results}
-							{#if results.length > 10}
+							{#if locationCount > MAX_CHARTS}
 								<Alert.Root variant="info" class="mt-2 md:mt-4">
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
@@ -633,11 +662,11 @@
 										/></svg
 									>
 									<Alert.Description>
-										Only first 10/{results.length} locations are shown
+										Only first {MAX_CHARTS}/{locationCount} locations are shown
 									</Alert.Description>
 								</Alert.Root>
 							{/if}
-							{#each results.slice(0, 10) as chart, i (i)}
+							{#each results as chart, i (i)}
 								<div transition:fade={{ duration: 300 }} class="w-full">
 									<HighchartContainer
 										options={chart}
