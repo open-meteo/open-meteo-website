@@ -408,9 +408,9 @@
 	<div class="mt-2 md:mt-4">
 		<p>
 			ALADIN natively provides temperature, humidity, wind, pressure, cloud cover, precipitation,
-			radiation, CAPE, visibility and sunshine duration. Several convenient API variables are not
-			predicted directly by the model. Open-Meteo derives them from the native fields for every
-			forecast step.
+			precipitation type, radiation, CAPE, visibility and sunshine duration. Several convenient API
+			variables are not predicted directly by the model. Open-Meteo derives them from the native
+			fields for every forecast step.
 		</p>
 		<div class="-mx-6 overflow-auto md:ml-0 lg:mx-0">
 			<table class="docs-table w-full min-w-300">
@@ -521,9 +521,93 @@
 				>). A snow depth in metres is not available.
 			</li>
 			<li>
-				<strong>Forecast Length:</strong> Forecasts cover 3 days. Selecting more forecast days will return
-				empty values for the additional days.
+				<strong>Forecast Length:</strong> ALADIN forecasts cover 3 days. For additional days, the
+				individual domains return empty values, while <mark>CHMI Aladin Seamless</mark> continues with
+				ECMWF.
+			</li>
+			<li>
+				<strong>Precipitation Type:</strong> <mark>precipitation_type</mark> is the most frequent
+				type of precipitation during the preceding hour, as published by CHMI. Intermittent codes
+				are used if precipitation is present for less than 5/6 of the hour. In
+				<mark>CHMI Aladin Seamless</mark>, hours after the end of the ALADIN forecast use the
+				<a class="text-link underline" href="/en/docs/ecmwf-api">ECMWF</a> precipitation type, which is
+				instantaneous, 3-hourly and has no intermittent codes. Values between the 3-hourly steps are interpolated
+				and may not be valid codes.
 			</li>
 		</ul>
+		<div class="-mx-6 mt-2 overflow-auto md:mt-4 md:ml-0 lg:mx-0">
+			<table class="docs-table w-full">
+				<caption>Precipitation type codes for CHMI ALADIN</caption>
+				<thead>
+					<tr>
+						<th scope="col">Code</th>
+						<th scope="col">Intermittent Code</th>
+						<th scope="col">Description</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">0</th>
+						<td>-</td>
+						<td>No precipitation</td>
+					</tr>
+					<tr>
+						<th scope="row">1</th>
+						<td>201</td>
+						<td>Rain</td>
+					</tr>
+					<tr>
+						<th scope="row">3</th>
+						<td>-</td>
+						<td>Freezing rain</td>
+					</tr>
+					<tr>
+						<th scope="row">5</th>
+						<td>205</td>
+						<td>Dry snow</td>
+					</tr>
+					<tr>
+						<th scope="row">6</th>
+						<td>206</td>
+						<td>Wet snow</td>
+					</tr>
+					<tr>
+						<th scope="row">7</th>
+						<td>207</td>
+						<td>Mixed precipitation</td>
+					</tr>
+					<tr>
+						<th scope="row">8</th>
+						<td>-</td>
+						<td>Ice pellets</td>
+					</tr>
+					<tr>
+						<th scope="row">9</th>
+						<td>-</td>
+						<td>Graupel or small hail</td>
+					</tr>
+					<tr>
+						<th scope="row">10</th>
+						<td>-</td>
+						<td>Hail</td>
+					</tr>
+					<tr>
+						<th scope="row">11</th>
+						<td>-</td>
+						<td>Drizzle</td>
+					</tr>
+					<tr>
+						<th scope="row">12</th>
+						<td>-</td>
+						<td>Freezing drizzle</td>
+					</tr>
+					<tr>
+						<th scope="row">193</th>
+						<td>213</td>
+						<td>Wet snow with rain (sleet)</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
 	</div>
 </div>
