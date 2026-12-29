@@ -664,7 +664,7 @@
 		</div>
 	</div>
 
-	<div class="my-12 mb-24 flex flex-col items-center justify-center">
+	<div class="mt-12 mb-24 flex flex-col items-center justify-center">
 		<svg
 			class="lucide lucide-mailbox"
 			xmlns="http://www.w3.org/2000/svg"

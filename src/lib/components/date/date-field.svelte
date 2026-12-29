@@ -104,7 +104,7 @@
 		<div
 			id="{id}_error"
 			transition:slide
-			class="mt-2 -mb-1 flex text-sm text-red-800 md:absolute md:top-12 md:left-3"
+			class="mt-2 -mb-1 flex text-sm text-red-800 md:absolute dark:text-red-400 md:top-12 md:left-3"
 		>
 			{message}
 		</div>

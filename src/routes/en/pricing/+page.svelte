@@ -560,7 +560,7 @@
 		</div>
 	</div>
 
-	<div class="my-12 mb-24 flex flex-col items-center justify-center md:mx-auto md:w-2/3">
+	<div class="mt-12 mb-24 flex flex-col items-center justify-center md:mx-auto md:w-2/3">
 		<Sun width="92" height="92" shadow={false} />
 		<h2 class="my-4 text-center text-3xl font-light md:text-5xl" id="contact">
 			Unlock the Power of Open-Source Weather Data!
@@ -577,7 +577,7 @@
 				>.
 			</p>
 			<div class="mt-4 flex justify-center gap-4">
-				<Button href="#plans" title="Newsletter Sign-Up">API Plans</Button>
+				<Button href="#plans" title="API Plans">API Plans</Button>
 				<Button variant="outline" href="mailto:info@open-meteo.com">Email us</Button>
 			</div>
 		</div>

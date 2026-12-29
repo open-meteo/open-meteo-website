@@ -84,7 +84,7 @@
 		     (slow connections, or Firefox briefly presenting the new page before
 		     the view transition is ready), so the hero never flashes white. -->
 		<div
-			class="h-full w-full"
+			class="hero-image h-full w-full"
 			style="
 			  view-transition-name: hero-image;
 			  background-color: #54718e;
