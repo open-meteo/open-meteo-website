@@ -44,9 +44,6 @@
 	--accent: oklch(96.8% 0.007 247.9);
 	--accent-foreground: oklch(20.8% 0.04 265.7);
 
-	--grey: oklch(55.8% 0.017 244.9);
-	--grey-foreground: oklch(98.4% 0.003 247.9);
-
 	--destructive: oklch(57.7% 0.215 27.3);
 	--destructive-foreground: oklch(98.4% 0.003 247.9);
 
@@ -116,9 +113,6 @@
 
 	--accent: oklch(28% 0.037 260);
 	--accent-foreground: oklch(98.4% 0.003 247.9);
-
-	--grey: oklch(28% 0.037 260);
-	--grey-foreground: oklch(98.4% 0.003 247.9);
 
 	--destructive: oklch(39.6% 0.133 25.7);
 	--destructive-foreground: oklch(98.4% 0.003 247.9);

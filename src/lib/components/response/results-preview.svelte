@@ -837,7 +837,9 @@
 					</div>
 				</div>
 				{#if urlError}
-					<div transition:slide class="mt-2 flex text-sm text-red-800">{urlError}</div>
+					<div transition:slide class="mt-2 flex text-sm text-red-800 dark:text-red-400">
+						{urlError}
+					</div>
 				{/if}
 			</div>
 		</div>
